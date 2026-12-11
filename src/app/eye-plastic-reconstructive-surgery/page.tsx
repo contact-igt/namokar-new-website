@@ -1,52 +1,52 @@
+import { TriangleAlert } from "lucide-react";
 import ClinicalFigure from "@/components/clinical/ClinicalFigure";
 import ServiceLayout, { serviceMetadata } from "@/components/ServiceLayout";
+import ReconstructiveTermsSection from "@/components/ReconstructiveTermsSection";
+import TearPathwaySection from "@/components/TearPathwaySection";
+import HomeCta from "@/components/HomeCta";
+import styles from "./reconstructive-backgrounds.module.css";
 
 export const metadata = serviceMetadata("reconstructive");
 
-const TERMS = [
-  { term: "Ptosis", text: "An upper eyelid that sits lower than normal." },
-  { term: "Entropion", text: "An eyelid that turns inwards, so the lashes rub the eye." },
-  { term: "Ectropion", text: "An eyelid that turns outwards, away from the eye." },
-  { term: "Epiphora", text: "Watering of the eye, often because tears are not draining as they should." },
-  { term: "Tear-duct blockage", text: "A narrowing or block in the channel that drains tears from the eye into the nose." },
-  { term: "Orbit", text: "The bony socket that holds the eye." },
-];
-
 export default function Page() {
   return (
-    <ServiceLayout serviceKey="reconstructive">
-      <section id="terms" className="section section--porcelain" aria-labelledby="terms-h">
-        <div className="container about-grid">
-          <div className="section-head reveal">
-            <p className="kicker">In plain words</p>
-            <h2 id="terms-h" className="h2">Terms you may hear</h2>
-            <p className="lead">
-              Oculoplasty uses some unfamiliar words. These are the common ones. The
-              doctor explains any others.
-            </p>
-          </div>
-          <dl className="terms reveal">
-            {TERMS.map((t) => (
-              <div key={t.term}>
-                <dt>{t.term}</dt>
-                <dd>{t.text}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+    <ServiceLayout
+      serviceKey="reconstructive"
+      className={styles.page}
+      closing={
+        <HomeCta
+          id="reconstructive-cta"
+          kicker="Specialised Reconstructive Eye Care"
+          heading={<>Book Your <span className="title-secondary">Reconstructive Oculoplasty Consultation</span></>}
+          desc="Experiencing drooping eyelids, persistent watering, inward or outward-turning eyelids, or other functional eye concerns? Consult Dr. Poonam Jain for a detailed oculoplastic assessment and personalised treatment guidance."
+          onlineBookingLabel="Request a Consultation"
+          showContactDetails
+          callLabel="Call the Centre"
+        />
+      }
+    >
+      <ReconstructiveTermsSection id="terms" />
 
-      <ClinicalFigure
-        id="tearPathway"
-        heading="How tears drain, and what a blockage can mean"
-        intro="Compare normal tear drainage with what can happen when the passage is blocked."
-      />
+      {/* Exact UI: How tears drain, and what a blockage can mean */}
+      <TearPathwaySection id="tearPathway" />
 
       <ClinicalFigure
         id="lidMalposition"
-        heading="When an eyelid turns inwards or outwards"
-        intro="A comparison of a typical eyelid, an inward-turning eyelid (entropion) and an outward-turning eyelid (ectropion)."
+        eyebrow="Understanding Eyelid Malposition"
+        heading={<>When an eyelid turns <span className="title-secondary">inwards or outwards</span></>}
+        intro="The eyelids help protect the surface of the eye, distribute tears and maintain comfort. This comparison shows a typical eyelid, entropion and ectropion. An eye examination is needed to determine the cause, severity and appropriate treatment."
       />
+      <div className="container">
+        <aside className={styles.urgentCare} aria-labelledby="urgent-eye-care">
+          <span className={styles.urgentIcon}><TriangleAlert aria-hidden="true" /></span>
+          <div>
+            <h2 id="urgent-eye-care">When should you seek urgent eye care?</h2>
+            <p>Seek immediate emergency assessment for sudden eyelid drooping, sudden vision loss, new double vision, severe eye pain, rapidly increasing swelling or bulging of the eye, or fever with painful swelling around the eye.</p>
+            <p>Pain with eye movement or a significant eye or eyelid injury also needs urgent assessment.</p>
+            <p><strong>Do not wait for a routine appointment.</strong></p>
+          </div>
+        </aside>
+      </div>
     </ServiceLayout>
   );
 }

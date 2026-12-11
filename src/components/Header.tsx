@@ -9,7 +9,7 @@ import { SITE, TEL_HREF } from "@/config/site";
 import BookButton from "./BookButton";
 import { ChevronDownIcon, CloseIcon, MenuIcon, PhoneIcon } from "./Icons";
 
-const DESKTOP_QUERY = "(min-width: 960px)";
+const DESKTOP_QUERY = "(width > 1130px)";
 
 /**
  * Site header. Dropdowns are real buttons (tap, Enter, Space, Arrow keys, Escape), open on
@@ -134,11 +134,21 @@ export default function Header({ online, nav }: { online: boolean; nav: NavItem[
 
   const isActive = (item: NavItem) =>
     item.href
-      ? pathname === item.href
+      ? pathname === item.href || (item.children?.some((c) => pathname === c.href) ?? false)
       : item.children?.some((c) => pathname === c.href) ?? false;
 
   return (
     <header className="site-header" ref={headerRef} onKeyDown={onKeyDown}>
+      {menuOpen && (
+        <div
+          className="nav-backdrop"
+          aria-hidden="true"
+          onClick={() => {
+            closeAll();
+            toggleRef.current?.focus();
+          }}
+        />
+      )}
       <div className="container">
         <div className="header-bar">
           <Link href="/" className="brand" aria-label={`${SITE.name}, home`}>
@@ -148,7 +158,7 @@ export default function Header({ online, nav }: { online: boolean; nav: NavItem[
               width={819}
               height={230}
               loading="eager"
-              sizes="160px"
+              sizes="(width > 1130px) clamp(196px, 14.75vw, 212px), clamp(156px, 47vw, 196px)"
             />
           </Link>
 
@@ -158,11 +168,13 @@ export default function Header({ online, nav }: { online: boolean; nav: NavItem[
                 item.children ? (
                   <li
                     key={item.key}
-                    className="nav-item has-sub"
+                    className={`nav-item has-sub${item.href ? " nav-item--split" : ""}`}
                     onPointerEnter={hover(item.key, true)}
                     onPointerLeave={hover(item.key, false)}
                   >
+                    {item.href && <Link href={item.href} className="nav-link" data-active={isActive(item) || undefined} aria-current={pathname === item.href ? "page" : undefined} onClick={closeAll}>{item.label}</Link>}
                     <button
+                      aria-label={item.href ? `Show ${item.label.toLowerCase()} menu` : undefined}
                       ref={(el) => {
                         triggers.current[item.key] = el;
                       }}
@@ -180,7 +192,7 @@ export default function Header({ online, nav }: { online: boolean; nav: NavItem[
                         }
                       }}
                     >
-                      {item.label}
+                      {!item.href && item.label}
                       <ChevronDownIcon className="chev" width={18} height={18} />
                     </button>
                     <ul id={`menu-${item.key}`} className="submenu" data-open={openKey === item.key}>
@@ -211,24 +223,10 @@ export default function Header({ online, nav }: { online: boolean; nav: NavItem[
                 ),
               )}
             </ul>
-            <BookButton online={online} className="btn btn--primary nav-book" onNavigate={closeAll} />
+            <BookButton online className="btn btn--primary nav-book" onNavigate={closeAll} />
           </nav>
 
-          {/* With online requests on, "Book a Consultation" is the header action and the phone stays
-              in the footer, the contact page and the mobile bar. Without them the call button is the action. */}
-          {!online && (
-            <a
-              href={TEL_HREF}
-              className="header-call header-call--primary"
-              aria-label={`Call ${SITE.phone.display}`}
-            >
-              <PhoneIcon width={20} height={20} />
-              <span className="call-sm">Call</span>
-              <span className="call-lg">Call Us</span>
-            </a>
-          )}
-
-          {online && <BookButton online className="btn btn--primary header-book" />}
+          <BookButton online className="btn btn--primary header-book" />
 
           <button
             ref={toggleRef}

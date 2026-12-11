@@ -1,149 +1,130 @@
 "use client";
 
+import HeadingText from "@/components/HeadingText";
+import { ArrowRightIcon, PhoneIcon } from "./Icons";
+import {
+  CalendarDays,
+  Clock,
+  Eye,
+  Globe,
+  GraduationCap,
+  HeartHandshake,
+  ScanLine,
+  Stethoscope,
+} from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   type KeyboardEvent,
-  type ReactNode,
   useCallback,
   useEffect,
-  useRef,
+  useEffectEvent,
   useState,
 } from "react";
-import { LINKS, SITE } from "@/config/site";
-import { HOME_FACTS } from "@/content/why";
-import CountUp from "./CountUp";
-import BookButton, { SecondaryContact } from "./BookButton";
-import { ArrowDownIcon, ArrowRightIcon } from "./Icons";
+import { LINKS, TEL_HREF } from "@/config/site";
+import { usePrefersReducedMotion } from "./motion/useMedia";
 
-type Shot = { node: ReactNode; caption: string } | null;
+const AUTO_MS = 6000;
 
-/**
- * Four messages, one per photograph. Copy states only what the site already says elsewhere:
- * no outcomes, no claims of equipment, years or accreditation. Each slide links to the page
- * that explains it, so the banner is also an internal-link hub.
- */
-const AUTO_MS = 5000;
-
-export const HERO_SLIDES = [
+const HERO_SLIDES = [
   {
-    id: "centre",
-    tab: "Our centre",
-    label: "Our centre",
-    heading: "Eye Care & Oculoplasty, Led by Dr. Poonam Jain.",
-    body: "From eye examinations, cataract and glaucoma care to specialist treatment for drooping eyelids, watering eyes and under-eye concerns.",
-    more: { label: "About the centre", href: LINKS.about },
-  },
-  {
-    id: "cataract",
-    tab: "Cataract",
-    label: "Cataract care",
-    heading: "Cataract Care, Explained Clearly.",
-    body: "Careful assessment of your vision and a clear discussion of your treatment options.",
-    more: { label: "About cataract surgery", href: LINKS.cataract },
-  },
-  {
-    id: "eye-care",
-    tab: "Eye care",
-    label: "Eye care & glaucoma",
-    heading: "Eye Check-Ups to Glaucoma Care.",
-    body: "Routine eye examinations and regular monitoring for glaucoma, explained plainly.",
-    more: { label: "Eye examinations and glaucoma", href: LINKS.exams },
+    id: "exterior",
+    label: "Complete eye care",
+    image: "/images/Namokar Eye Centre Exterior.png",
+    alt: "The exterior of Namokar Eye & Oculoplasty Centre",
+    badge: "28+ Years of Clinical Experience",
+    title: "Complete Eye Care & Advanced Oculoplasty",
+    body: "From comprehensive eye examinations and cataract surgery to retina care, vision correction and aesthetic eyelid surgery, personalised eye care under one roof.",
+    cta: "Book a Consultation",
+    destination: "booking",
   },
   {
     id: "oculoplasty",
-    tab: "Oculoplasty",
-    label: "Specialist oculoplasty",
-    heading: "Specialist Care for Your Eyelids.",
-    body: "Oculoplasty for drooping eyelids, watering eyes, heavy eyelids and under-eye bags.",
-    more: { label: "Oculoplasty care", href: "#oculoplasty" },
+    label: "Oculoplasty care",
+    image: "/images/banner-slide-oculoplasty.png",
+    alt: "An eye specialist examines a patient using a slit lamp",
+    badge: "Specialised Oculoplasty Care",
+    title: "Advanced Oculoplasty for Function & Appearance",
+    body: "Specialised functional, reconstructive and aesthetic care for the eyelids, tear passages and surrounding eye structures, with treatment tailored to individual needs.",
+    cta: "Explore Oculoplasty",
+    destination: "#oculoplasty",
+  },
+  {
+    id: "centre",
+    label: "Diagnostic exam room",
+    image: "/images/Modern Ophthalmology Exam Room 11.png",
+    alt: "Diagnostic eye examination setup with orange chair and advanced ophthalmic equipment",
+    badge: "Comprehensive Eye Assessment",
+    title: "Advanced Diagnostics. Personalised Eye Care.",
+    body: "Detailed eye examinations and diagnostic assessments to help detect eye conditions, evaluate your vision and guide appropriate treatment.",
+    cta: "Book an Eye Examination",
+    destination: "examsBooking",
+  },
+  {
+    id: "waiting",
+    label: "Waiting room",
+    image: "/images/Modern Ophthalmology Clinic Waiting Room-clean.png",
+    alt: "The waiting room and diagnostic equipment at Namokar Eye & Oculoplasty Centre",
+    badge: "Patient-Centred Care",
+    title: "Care That Understands Your Needs",
+    body: "A welcoming environment where your concerns are heard, your eye health is carefully assessed and your treatment options are clearly explained.",
+    cta: "Explore Our Centre",
+    destination: "#centre",
+  },
+  {
+    id: "cataract",
+    label: "Cataract care",
+    image: "/images/Modern Ophthalmology Exam Room.png",
+    alt: "Warm ophthalmic consultation and slit-lamp examination room at Namokar Eye Centre",
+    badge: "Personalised Surgical Care",
+    title: "Cataract Surgery & Vision Correction",
+    body: "Individualised surgical assessment and treatment planning, including cataract surgery, intraocular lens options and suitable refractive procedures.",
+    cta: "Explore Eye Care Services",
+    destination: LINKS.allServices,
   },
 ] as const;
 
-/**
- * Hospital-first banner: four photographs that scroll sideways (swipe or arrow keys),
- * with the matching message beside them. The banner advances by itself every few seconds; it
- * stops while the pointer is over it, while anything inside has focus, while the browser tab is
- * hidden, and always when the visitor prefers reduced motion.
- * `shots` are server-rendered photographs (null when not cleared for use). A slide without a
- * cleared photograph shows a plain brand card; if none is cleared, `panel` replaces the track.
- */
+const TRUST_ITEMS = [
+  { label: "28+ Years of Clinical Experience", icon: Clock },
+  { label: "Internationally Trained Ophthalmologist", icon: Globe },
+  { label: "Barraquer Institute Fellowship", icon: GraduationCap },
+  { label: "Wilmer Eye Institute Observership", icon: GraduationCap },
+  { label: "Comprehensive Eye Care", icon: Eye },
+  { label: "Specialised Oculoplasty", icon: Stethoscope },
+  { label: "Aesthetic Eyelid Surgery", icon: Eye },
+  { label: "Modern Diagnostic Facilities", icon: ScanLine },
+  { label: "Patient-Centred Care", icon: HeartHandshake },
+] as const;
+
 export default function Hero({
-  shots,
-  panel,
   online,
 }: {
-  shots: Shot[];
-  panel: ReactNode;
   online: boolean;
 }) {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const frame = useRef(0);
-  // While a button, tab or key is scrolling the track to a slide, ignore the in-between scroll
-  // positions so the message does not flicker back to the slide being left.
-  const target = useRef<number | null>(null);
-  const unlock = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
   const count = HERO_SLIDES.length;
-  const withPhotos = shots.some(Boolean);
 
   const go = useCallback(
     (to: number) => {
-      const el = trackRef.current;
-      if (!el) return;
-      const i = (to + count) % count;
-      const calm = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-      target.current = i;
-      if (unlock.current) clearTimeout(unlock.current);
-      unlock.current = setTimeout(() => (target.current = null), 1200);
-      el.scrollTo({
-        left: i * el.clientWidth,
-        behavior: calm ? "auto" : "smooth",
-      });
-      setActive(i);
+      const index = (to + count) % count;
+      setActive(index);
     },
     [count],
   );
 
-  // Advance on a timer. It restarts after every change, so a tab click or a swipe always gets
-  // a full interval before the next automatic move.
-  useEffect(() => {
-    if (!withPhotos || paused) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setTimeout(() => {
-      if (!document.hidden) go(active + 1);
-    }, AUTO_MS);
-    return () => clearTimeout(id);
-  }, [active, paused, withPhotos, go]);
+  const advance = useEffectEvent(() => {
+    if (document.hidden) return;
+    setActive((previous) => (previous + 1) % count);
+  });
 
-  // Keep the message in step with a swipe or a trackpad scroll.
-  const onScroll = () => {
-    cancelAnimationFrame(frame.current);
-    frame.current = requestAnimationFrame(() => {
-      const el = trackRef.current;
-      if (!el || !el.clientWidth) return;
-      if (target.current !== null) {
-        if (Math.abs(el.scrollLeft - target.current * el.clientWidth) < 2)
-          target.current = null;
-        return;
-      }
-      const i = Math.round(el.scrollLeft / el.clientWidth);
-      setActive((a) => (a === i ? a : Math.min(count - 1, Math.max(0, i))));
-    });
-  };
-  useEffect(
-    () => () => {
-      cancelAnimationFrame(frame.current);
-      if (unlock.current) clearTimeout(unlock.current);
-    },
-    [],
-  );
-  // A touch or wheel gesture takes over from any scroll the buttons started.
-  const release = () => {
-    target.current = null;
-  };
+  useEffect(() => {
+    if (reducedMotion || hovered || focused) return;
+    const timer = setInterval(() => advance(), AUTO_MS);
+    return () => clearInterval(timer);
+  }, [reducedMotion, hovered, focused]);
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === "ArrowRight") {
@@ -155,164 +136,213 @@ export default function Hero({
     }
   };
 
-  const more = HERO_SLIDES[active].more;
+  const currentSlide = HERO_SLIDES[active];
+  const booking = online ? `${LINKS.contact}#request` : TEL_HREF;
+  const examsBooking = online ? `${LINKS.contact}?service=exams#request` : TEL_HREF;
+  const destination = currentSlide.destination === "booking" ? booking
+    : currentSlide.destination === "examsBooking" ? examsBooking
+      : currentSlide.destination;
+  const SlideHeading = active === 0 ? "h1" : "h2";
+  const nabhLogo = (
+    <Image
+      src="/images/nabh-entry-level-certified.png"
+      alt="NABH Entry Level Certified"
+      width={400}
+      height={242}
+      sizes="(max-width: 959px) 60px, 100px"
+      className="hero-nabh-logo"
+    />
+  );
 
   return (
-    <>
+    <div className="hero-banner-wrapper">
       <section
-        className={`hero${withPhotos ? "" : " hero--panel"}`}
+        className="hero-banner-section"
         aria-roledescription="carousel"
-        aria-label="Namokar highlights"
-        onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
-        onPointerLeave={() => setPaused(false)}
-        onFocus={() => setPaused(true)}
-        onBlur={() => setPaused(false)}
+        aria-label="Namokar Highlights and Care Services"
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+        onPointerLeave={(e) => e.pointerType === "mouse" && setHovered(false)}
+        onFocus={() => setFocused(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false);
+        }}
+        onKeyDown={onKeyDown}
+        tabIndex={0}
       >
-        <div className="container hero-grid">
-          <div
-            className={`hero-media${withPhotos ? "" : " hero-media--panel"}`}
-          >
-            {withPhotos ? (
-              <>
-                <div
-                  ref={trackRef}
-                  className="hero-track"
-                  tabIndex={0}
-                  role="group"
-                  aria-label="Photographs. They change by themselves; swipe or use the arrow keys to move on yourself."
-                  onScroll={onScroll}
-                  onKeyDown={onKeyDown}
-                  onPointerDown={release}
-                  onWheel={release}
-                >
-                  {HERO_SLIDES.map((s, i) => (
-                    <figure
-                      key={s.id}
-                      className="hero-shot"
-                      role="group"
-                      aria-roledescription="slide"
-                      aria-label={`${i + 1} of ${count}: ${s.tab}`}
+        <div className="hero-lens-watermark" aria-hidden="true" />
+        <div className="hero-banner-visual">
+          {HERO_SLIDES.map((slide, i) => (
+            <div
+              key={slide.id}
+              className={`hero-image-layer hero-image-layer--${slide.id} ${active === i ? "is-active" : ""}`}
+              aria-hidden={active !== i}
+            >
+              <Image
+                src={slide.image}
+                alt={slide.alt}
+                fill
+                priority={i === 0}
+                loading={i === 0 ? undefined : "eager"}
+                sizes="100vw"
+                className={`hero-slide-image hero-slide-image--${slide.id}`}
+              />
+            </div>
+          ))}
+        </div>
+
+        <div className="hero-nabh hero-nabh--desktop">{nabhLogo}</div>
+
+        {/* Slide pagination */}
+        <div
+          className="hero-slider-pagination"
+          role="group"
+          aria-label="Slide Selection"
+        >
+          {HERO_SLIDES.map((slide, i) => (
+            <button
+              key={slide.id}
+              type="button"
+              className={`hero-slider-dot ${active === i ? "is-active" : ""}`}
+              aria-label={`Slide ${i + 1}: ${slide.label}`}
+              aria-current={active === i ? "true" : undefined}
+              onClick={() => go(i)}
+            />
+          ))}
+        </div>
+
+        {/* Main Banner Content Container */}
+        <div className="container hero-banner-container">
+          <div className="hero-banner-content">
+            <div className="hero-slide-copy" key={currentSlide.id}>
+              {/* Top Trust Badge */}
+              <div className="hero-banner-badges">
+                <div className="hero-banner-badge">
+                  <span className="hero-badge-icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.1"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      width="14"
+                      height="14"
                     >
-                      {shots[i] ? (
-                        <>
-                          {shots[i]!.node}
-                          <figcaption className="hero-caption">
-                            <span className="hero-caption-kicker">
-                              {s.label}
-                            </span>
-                            <span className="hero-caption-text">
-                              {shots[i]!.caption}
-                            </span>
-                          </figcaption>
-                        </>
-                      ) : (
-                        <div className="hero-card">
-                          <span className="hero-card-kicker">{SITE.name}</span>
-                          <span className="hero-card-title">{s.tab}</span>
-                          <span className="hero-card-place">
-                            Ashok Vihar, New Delhi
-                          </span>
-                        </div>
-                      )}
-                    </figure>
-                  ))}
+                      <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z" />
+                      <circle cx="12" cy="12" r="3" />
+                      <circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none" />
+                    </svg>
+                  </span>
+                  <span className="hero-badge-text">
+                    {currentSlide.badge}
+                  </span>
                 </div>
-                <div
-                  className="hero-dots"
-                  role="group"
-                  aria-label="Choose banner slide"
-                >
-                  {HERO_SLIDES.map((slide, i) => (
-                    <button
-                      key={slide.id}
-                      type="button"
-                      className="hero-dot"
-                      aria-label={`Show ${slide.tab}`}
-                      aria-current={active === i ? "true" : undefined}
-                      onClick={() => go(i)}
-                    />
-                  ))}
-                </div>
-              </>
-            ) : (
-              panel
-            )}
-          </div>
+                <div className="hero-nabh hero-nabh--mobile">{nabhLogo}</div>
+              </div>
 
-          <div className="hero-copy">
-            <h1 className="hero-brand">
-              {SITE.name}
-              <span className="sr-only">
-                {" "}
-                | Eye Care &amp; Oculoplasty Centre in Ashok Vihar, New Delhi
-              </span>
-            </h1>
+              {/* Slide Headline */}
+              {active !== 0 && <h1 className="sr-only">{HERO_SLIDES[0].title}</h1>}
+              <SlideHeading className="hero-banner-heading">
+                <HeadingText>{currentSlide.title}</HeadingText>
+              </SlideHeading>
+              {active === 0 && <p className="hero-banner-tagline">See Better. Look Better.</p>}
 
-            <div className="slides">
-              {HERO_SLIDES.map((s, i) => {
-                const isActive = i === active;
-                return (
-                  <div
-                    key={s.id}
-                    className="slide"
-                    data-active={isActive}
-                    role="group"
-                    aria-roledescription="slide"
-                    aria-label={`${i + 1} of ${count}: ${s.tab}`}
-                    aria-hidden={!isActive}
-                    inert={!isActive}
-                  >
-                    <h2 className="hero-title">{s.heading}</h2>
-                    <p className="hero-body">{s.body}</p>
-                  </div>
-                );
-              })}
+              {/* Slide Description */}
+              <p className="hero-banner-body">
+                {currentSlide.body}
+              </p>
             </div>
 
-            <div className="cta-row">
-              <BookButton online={online} />
-              <SecondaryContact online={online} />
+            {/* Action Buttons */}
+            <div className="hero-banner-actions">
+              <Link href={destination} className="hero-btn-primary">
+                <span className="hero-btn-icon" aria-hidden="true">
+                  <CalendarDays size={19} />
+                </span>
+                <span>{currentSlide.cta}</span>
+                <ArrowRightIcon className="hero-btn-arrow" width={20} height={20} />
+              </Link>
+
+              <a href={TEL_HREF} className="hero-btn-secondary">
+                <span className="hero-btn-icon" aria-hidden="true">
+                  <PhoneIcon width={20} height={20} />
+                </span>
+                <span>Call Us</span>
+              </a>
             </div>
 
-            <div className="hero-foot">
-              {more.href.startsWith("/") ? (
-                <Link href={more.href} className="text-link">
-                  {more.label}
-                  <ArrowRightIcon width={18} height={18} />
-                </Link>
-              ) : (
-                <a href={more.href} className="text-link">
-                  {more.label}
-                  <ArrowDownIcon width={18} height={18} />
-                </a>
-              )}
+            {/* Feature Highlights Strip (3 Items) */}
+            <div className="hero-banner-features" role="list">
+              <div className="hero-feature-item" role="listitem">
+                <span className="hero-feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
+                    <path d="M2.5 12s3.6-6 9.5-6 9.5 6 9.5 6-3.6 6-9.5 6S2.5 12 2.5 12Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </span>
+                <span className="hero-feature-text">
+                  Modern<br />Diagnostics
+                </span>
+              </div>
+
+              <div className="hero-feature-sep" aria-hidden="true" />
+
+              <div className="hero-feature-item" role="listitem">
+                <span className="hero-feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </span>
+                <span className="hero-feature-text">
+                  Specialist<br />Eye Care
+                </span>
+              </div>
+
+              <div className="hero-feature-sep" aria-hidden="true" />
+
+              <div className="hero-feature-item" role="listitem">
+                <span className="hero-feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7 7-7Z" />
+                  </svg>
+                </span>
+                <span className="hero-feature-text">
+                  Personalised<br />Care
+                </span>
+              </div>
             </div>
           </div>
+        </div>
+
+        {/* Bottom Decorative Wave Transition */}
+        <div className="hero-banner-wave" aria-hidden="true">
+          <Image
+            src="/images/bg-banner-wave.svg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="hero-wave-svg"
+            priority
+            unoptimized
+          />
         </div>
       </section>
 
-      <div className="stats-band">
-        <div className="container">
-          <div className="stats" role="group" aria-label="At a glance">
-            <ul className="stats-track">
-              {[0, 1].flatMap((copy) =>
-                HOME_FACTS.map((f) => (
-                  <li
-                    key={`${copy}-${f.label}`}
-                    className={copy ? "stat stat--copy" : "stat"}
-                    aria-hidden={copy ? true : undefined}
-                  >
-                    <span className="stat-value">
-                      <CountUp value={f.value} />
-                    </span>
-                    <span className="stat-label">{f.label}</span>
-                  </li>
-                )),
-              )}
-            </ul>
-          </div>
+      <div className="hero-stats-band hero-trust-marquee" role="region" aria-label="Why patients trust Namokar">
+        <div className="hero-trust-track">
+          {[0, 1].map((copy) => (
+            <div className="hero-trust-group" key={copy} aria-hidden={copy === 1}>
+              {TRUST_ITEMS.map(({ label, icon: Icon }) => (
+                <span className="hero-trust-item" key={label}>
+                  <Icon strokeWidth={1.8} aria-hidden="true" />
+                  {label}
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
-    </>
+    </div>
   );
 }

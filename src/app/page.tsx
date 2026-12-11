@@ -1,22 +1,22 @@
+import HomeFaqSection from "@/components/HomeFaqSection";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import AssetImage from "@/components/AssetImage";
-import BookButton, { SecondaryContact } from "@/components/BookButton";
 import FacilityGallery from "@/components/FacilityGallery";
 import Hero from "@/components/Hero";
+import HomeCta from "@/components/HomeCta";
 import HomeAppointmentPopup from "@/components/HomeAppointmentPopup";
 import TreatmentExplorer from "@/components/TreatmentExplorer";
 import { treatmentItems } from "@/lib/treatments";
 import JsonLd from "@/components/JsonLd";
-import Parallax from "@/components/motion/Parallax";
-import { ArrowRightIcon, PhoneIcon, PinIcon, PlusIcon } from "@/components/Icons";
+import { ArrowRightIcon, GraduationCapIcon } from "@/components/Icons";
 import NamePlate from "@/components/NamePlate";
-import VisitPanel from "@/components/VisitPanel";
 import WalkthroughSection from "@/components/WalkthroughSection";
 import VideoShelf from "@/components/VideoShelf";
-import { ASSETS, type Asset, usable } from "@/config/assets";
+import { ASSETS, usable } from "@/config/assets";
 import { PAGES } from "@/config/routes";
-import { HOME_DESCRIPTION, HOME_TITLE, LINKS, MAPS_LINK, SITE, TEL_HREF } from "@/config/site";
+import { HOME_DESCRIPTION, HOME_TITLE, LINKS, PRIVACY_URL, SITE, TEL_HREF } from "@/config/site";
 import { videosFor } from "@/content/videos";
 import { HOME_WHY } from "@/content/why";
 import { onlineBookingAvailable } from "@/lib/booking";
@@ -24,6 +24,7 @@ import { playerProps } from "@/lib/videoProps";
 import { compact, photoItem } from "@/lib/photos";
 import { pageMeta } from "@/lib/seo";
 import { clinic, faqPage, ids, webPage, website } from "@/lib/schema";
+import styles from "./home-redesign.module.css";
 
 /**
  * Title, description and robots come from the root layout. The canonical address is set here
@@ -34,108 +35,154 @@ export const metadata: Metadata = {
   ...pageMeta("home", { title: HOME_TITLE, description: HOME_DESCRIPTION }),
 };
 
-const faqs = (online: boolean) => [
+function DoctorIcon({ name }: { name: "calendar" | "team" | "eye" | "cap" | "book" | "award" | "medical" | "lid" | "drop" }) {
+  const paths = {
+    calendar: <><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></>,
+    team: <><circle cx="9" cy="8" r="3" /><circle cx="17" cy="9" r="2.5" /><path d="M3.5 20a5.5 5.5 0 0 1 11 0M14 20a4 4 0 0 1 7-1.5" /></>,
+    eye: <><path d="M2.5 12s3.6-6 9.5-6 9.5 6 9.5 6-3.6 6-9.5 6S2.5 12 2.5 12Z" /><circle cx="12" cy="12" r="3" /></>,
+    cap: <><path d="m3 10 9-5 9 5-9 5-9-5Z" /><path d="M6 12v4c3 2 9 2 12 0v-4M21 10v6" /></>,
+    book: <><path d="M4 5.5A3.5 3.5 0 0 1 7.5 3H12v16H7.5A3.5 3.5 0 0 0 4 22V5.5ZM20 5.5A3.5 3.5 0 0 0 16.5 3H12v16h4.5A3.5 3.5 0 0 1 20 22V5.5Z" /></>,
+    award: <><circle cx="12" cy="9" r="5" /><path d="m9 14-2 7 5-3 5 3-2-7" /></>,
+    medical: <><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M12 8v8M8 12h8" /></>,
+    lid: <><path d="M3 13s3.5 4 9 4 9-4 9-4" /><path d="M5 8.5c4.5 3 9.5 3 14 0M8 17l-1 2m5-1v2m5-3 1 2" /></>,
+    drop: <><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z" /></>,
+  };
+  return <svg className="doctor-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
+}
+
+function FunctionalConcernIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M2.5 12.5c2.4-4.5 5-5.2 7.5-5.2s5.1.7 7.5 5.2c-2.4 4.5-5 5.2-7.5 5.2s-5.1-.7-7.5-5.2Z" />
+      <circle cx="10" cy="12.5" r="3.2" />
+      <circle cx="10" cy="12.5" r="1.3" fill="currentColor" stroke="none" />
+      {/* Medical / clinical functional care badge */}
+      <circle cx="18.5" cy="6" r="4.2" strokeWidth="1.8" />
+      <path d="M18.5 4v4M16.5 6h4" strokeWidth="1.8" />
+      {/* Tear drainage droplet */}
+      <path d="M20.5 11c0 0-2 3-2 5a2 2 0 0 0 4 0c0-2-2-5-2-5Z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function AestheticConcernIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M2.5 12.5c2.4-4.5 5-5.2 7.5-5.2s5.1.7 7.5 5.2c-2.4 4.5-5 5.2-7.5 5.2s-5.1-.7-7.5-5.2Z" />
+      <circle cx="10" cy="12.5" r="3.2" />
+      <circle cx="10" cy="12.5" r="1.3" fill="currentColor" stroke="none" />
+      <path
+        d="M19 2.5c0 1.8 1.4 3.2 3.2 3.2-1.8 0-3.2 1.4-3.2 3.2 0-1.8-1.4-3.2-3.2-3.2 1.8 0 3.2-1.4 3.2-3.2Z"
+        fill="currentColor"
+        stroke="none"
+      />
+      <path
+        d="M19.5 15.5c0 1.3 1 2.2 2.2 2.2-1.2 0-2.2.9-2.2 2.2 0-1.3-1-2.2-2.2-2.2 1.2 0 2.2-.9 2.2-2.2Z"
+        fill="currentColor"
+        stroke="none"
+      />
+    </svg>
+  );
+}
+
+
+const faqs = [
   {
-    q: "Why is a comprehensive eye check-up important?",
-    a: "Some eye conditions, including glaucoma, can develop slowly without obvious symptoms. A full examination can find changes early, when they are easier to manage. Your doctor will advise how often you should be reviewed.",
+    q: "What eye care services does Namokar provide?",
+    a: "Namokar provides comprehensive eye examinations, cataract care, glaucoma management, retina care, squint assessment, LASIK and refractive surgery assessment, and specialised functional, reconstructive and aesthetic oculoplasty.",
   },
   {
-    q: "What can a drooping eyelid (ptosis) mean?",
-    a: "Ptosis means the upper eyelid sits lower than normal. It can be present from birth or develop with age, muscle weakness or other conditions, and it can sometimes affect vision. An examination is needed to find the cause and to decide whether treatment is suitable.",
+    q: "Why are regular eye examinations important?",
+    a: "Some eye conditions, including glaucoma and diabetic eye disease, may develop without noticeable symptoms. Regular eye examinations help detect changes early and support timely management. Your ophthalmologist can recommend an appropriate examination schedule.",
   },
   {
-    q: "Why do my eyes keep watering?",
-    a: "Watering can come from dryness or irritation, infection, or a blocked tear-drainage passage, among other causes. Because treatment depends on the cause, it is best to have persistent watering examined.",
+    q: "When should I consider cataract surgery?",
+    a: "Cataract surgery may be recommended when cataracts interfere with daily activities or when there is another clinical reason for treatment. Your ophthalmologist will assess your vision, eye health and individual needs before recommending surgery.",
   },
   {
-    q: "What is the difference between an ophthalmologist and an oculoplasty surgeon?",
-    a: "An ophthalmologist diagnoses and treats eye conditions. Oculoplasty is a specialised area within ophthalmology focused on the eyelids, tear passages, eye socket and surrounding structures. Dr. Poonam Jain practises comprehensive ophthalmology with a particular focus on oculoplasty.",
+    q: "Is LASIK suitable for everyone?",
+    a: "No. LASIK suitability depends on factors including age, prescription stability, corneal health, corneal thickness and overall eye health. A detailed assessment is necessary to determine whether LASIK or another vision correction option is appropriate.",
+  },
+  {
+    q: "When should I seek urgent eye care?",
+    a: "Sudden loss of vision, new flashes or a sudden increase in floaters, a dark curtain across your vision, severe eye pain or an eye injury require urgent medical assessment. Do not wait for a routine appointment.",
+  },
+  {
+    q: "What is oculoplasty?",
+    a: "Oculoplasty is a specialised branch of ophthalmology concerned with the eyelids, tear-drainage system, eye socket and surrounding structures. It includes functional, reconstructive and aesthetic procedures.",
+  },
+  {
+    q: "What causes drooping eyelids or ptosis?",
+    a: "Ptosis occurs when the upper eyelid sits lower than normal. It can be congenital or develop due to age-related changes, muscle or nerve disorders and other conditions. Sudden eyelid drooping requires urgent medical evaluation, especially if accompanied by double vision, severe headache or unequal pupils.",
   },
   {
     q: "Does every drooping eyelid require surgery?",
-    a: "No. A drooping eyelid can have different causes. Treatment depends on the cause, severity, effect on vision and individual circumstances. An examination is required before deciding whether treatment is appropriate.",
+    a: "No. Treatment depends on the underlying cause, severity, impact on vision and individual circumstances. Surgery is recommended only when clinically appropriate.",
+  },
+  {
+    q: "Why do my eyes keep watering?",
+    a: "Persistent watering can result from dry eyes, irritation, allergies, infection, eyelid abnormalities or tear-drainage obstruction. An eye examination helps identify the cause and determine suitable treatment.",
   },
   {
     q: "Are under-eye bags always treated with surgery?",
-    a: "No. Under-eye concerns vary from person to person. The doctor first evaluates the eyelids, skin, underlying tissues and your concerns before discussing suitable options.",
+    a: "No. Treatment depends on the cause of the under-eye concern, eyelid anatomy, skin changes and individual suitability. Surgical or non-surgical options may be discussed after assessment.",
   },
   {
-    q: "Can I come for a general eye check-up even if I don't need surgery?",
-    a: "Yes. Namokar provides comprehensive eye examinations as well as condition-specific and surgical eye care.",
+    q: "What should I bring to my first consultation?",
+    a: "Please bring previous eye reports, prescriptions, your current spectacles or contact lens details, and a list of medications you are taking.",
   },
   {
-    q: "What should I bring to my first visit?",
-    a: "Please bring any previous prescriptions and eye reports, your current spectacles, and a list of the medicines you take. After the examination, the doctor will explain the findings and whether any treatment is needed.",
-  },
-  {
-    q: "How do I arrange an appointment?",
-    a: online
-      ? `Call the centre on ${SITE.phone.display} or send a request from the Contact page. A request is not a confirmed appointment; the centre will arrange a time with you.`
-      : `Please call the centre on ${SITE.phone.display}. Tell us briefly what is troubling you and we will help you find a suitable time. Online requests are not available yet.`,
+    q: "How can I book an appointment at Namokar?",
+    a: `Call Namokar Eye & Oculoplasty Centre on ${SITE.phone.display}. Our team will help you arrange a suitable consultation time.`,
   },
 ];
-
-/**
- * Banner photographs, one slide each. For every slide the first candidate that is cleared for
- * use is shown, so approving or withholding a photograph never leaves a gap or an empty frame.
- */
-type HeroCandidate = { asset: Asset; caption: string; position: string };
-const HERO_SHOTS: HeroCandidate[][] = [
-  // 1. The centre: street view, then reception
-  [
-    { asset: ASSETS.homeExteriorNov, caption: "Our Ashok Vihar centre, seen from the street.", position: "50% 45%" },
-    { asset: ASSETS.exterior, caption: "Our Ashok Vihar centre, seen from the street.", position: "50% 45%" },
-    { asset: ASSETS.reception, caption: "The reception at our Ashok Vihar centre.", position: "42% 50%" },
-  ],
-  // 2. Cataract: the operating microscope and surgical console
-  [
-    { asset: ASSETS.homeTheatreNov, caption: "An operation theatre at the centre.", position: "50% 50%" },
-    { asset: ASSETS.otScope, caption: "An operating microscope in the theatre area at the centre.", position: "50% 50%" },
-    { asset: ASSETS.consoleWide, caption: "A surgical console in the theatre area at the centre.", position: "50% 50%" },
-  ],
-  // 3. Examinations and glaucoma: the eye chart and a diagnostic instrument
-  [
-    { asset: ASSETS.homeDiagnosticsNov, caption: "Diagnostic instruments in an examination room at the centre.", position: "50% 50%" },
-    { asset: ASSETS.chartDoor, caption: "An eye-chart screen beside an examination room door.", position: "50% 42%" },
-    { asset: ASSETS.archGlaucomaTest, caption: "A pre-examination eye test at the centre.", position: "50% 55%" },
-  ],
-  // 4. Specialist oculoplasty: the theatre
-  [
-    { asset: ASSETS.homeDoctorNov, caption: "Dr. Poonam Jain during an eye examination at the centre.", position: "50% 50%" },
-    { asset: ASSETS.otModernC, caption: "An operation theatre at the centre.", position: "50% 55%" },
-    { asset: ASSETS.otModernB, caption: "The operating table and microscope in the theatre.", position: "50% 55%" },
-  ],
-];
-
-function heroShot(candidates: HeroCandidate[], eager: boolean) {
-  const c = candidates.find((x) => usable(x.asset));
-  if (!c) return null;
-  return {
-    caption: c.caption,
-    node: (
-      <Parallax range={18}>
-      <AssetImage
-        asset={c.asset}
-        fill
-        eager={eager}
-        sizes="(min-width: 960px) 58vw, 100vw"
-        className="hero-img"
-        style={{ objectPosition: c.position }}
-      />
-      </Parallax>
-    ),
-  };
-}
 
 export default function Home() {
   const online = onlineBookingAvailable();
 
-  const hasPortrait = usable(ASSETS.portrait);
+  const hasPortrait = usable(ASSETS.homepageDoctorPortrait);
   const gallery = compact([
-    photoItem(ASSETS.galleryExteriorNov, { title: "Our eye centre in Ashok Vihar", caption: "Namokar Eye & Oculoplasty Centre on the street in Ashok Vihar, New Delhi, where patients visit for eye examinations and eye care.", position: "50% 50%" }),
-    photoItem(ASSETS.homeTheatreNov, { title: "Operation theatre", caption: "The operation theatre, with its operating microscope and operating table for eye procedures.", position: "50% 50%" }),
-    photoItem(ASSETS.archCataractExam, { title: "A detailed eye examination", caption: "A patient being examined at a slit-lamp, the microscope used to look closely at the front of the eye.", position: "55% 50%" }),
-    photoItem(ASSETS.archTeamDoctor, { title: "Our care team", caption: "Dr. Poonam Jain with members of the team who look after patients at the centre.", position: "50% 40%" }),
+    photoItem(ASSETS.archCataractExam, {
+      title: "Consultation & Eye Examination",
+      caption: "Detailed eye assessments supported by appropriate diagnostic equipment.",
+      position: "55% 50%",
+    }),
+    photoItem(ASSETS.archTeamDoctor, {
+      title: "Our Team",
+      caption: "A dedicated clinical and support team focused on your eye health and care.",
+      icon: "/images/multiple-users-silhouette.png",
+      position: "50% 40%",
+    }),
+    photoItem(ASSETS.reception, {
+      title: "Reception",
+      caption: "A welcoming space designed for patient comfort and convenience.",
+      icon: "/images/reception-new.png",
+      position: "50% 50%",
+    }),
+    photoItem(ASSETS.homeDiagnosticsNov, {
+      title: "Caring Spaces",
+      caption: "Well-maintained clinical spaces supporting patient comfort, hygiene and care.",
+      icon: "/images/microscope.png",
+      position: "50% 50%",
+    }),
   ]);
 
   return (
@@ -145,102 +192,93 @@ export default function Home() {
           website(),
           clinic(),
           webPage({ path: PAGES.home.path, name: SITE.name, description: HOME_DESCRIPTION, mainEntityId: ids.clinic }),
-          faqPage(PAGES.home.path, faqs(online)),
+          faqPage(PAGES.home.path, faqs),
         ]}
       />
-      <main id="main">
-        <Hero
-          online={online}
-          panel={<VisitPanel />}
-          shots={HERO_SHOTS.map((c, i) => heroShot(c, i === 0))}
-        />
+      <main id="main" className={styles.homeRedesign}>
+        <Hero online={online} />
 
-        {/* Find care: the six treatments as real links with a picture and a short description */}
+        {/* Find care: service links with images and short descriptions */}
         <TreatmentExplorer items={treatmentItems()} />
 
         {/* Hospital introduction: only when at least one photograph is cleared */}
         {gallery.length > 0 && (
-          <section id="centre" className="section" aria-labelledby="centre-h">
+          <section id="centre" className="section centre-showcase" aria-labelledby="centre-h">
             <div className="container">
               <div className="centre-head reveal">
                 <div>
-                  <p className="kicker">The centre</p>
-                  <h2 id="centre-h" className="h2">Take a Closer Look at Namokar.</h2>
+                  <p className="kicker">Our Facilities</p>
+                  <h2 id="centre-h" className="h2">Our <span className="title-secondary">Centre</span></h2>
                 </div>
                 <div className="centre-copy">
                 <p className="lead">
-                  See the actual spaces where consultations, eye examinations and
-                  procedures are carried out at our Ashok Vihar centre. The gallery
-                  moves automatically.
+                  Discover Namokar Eye &amp; Oculoplasty Centre, where comprehensive ophthalmic care and specialised oculoplasty come together in a patient-focused clinical environment.
                 </p>
                 </div>
               </div>
-              <FacilityGallery items={gallery} label="Photographs of the centre" />
+              <FacilityGallery items={gallery} label="Photographs of the centre" showcase />
             </div>
           </section>
         )}
 
         {/* Explore Namokar: the one clinic walkthrough video */}
         <WalkthroughSection
+          lead="Take a closer look at Namokar Eye & Oculoplasty Centre, from our reception and consultation rooms to our eye examination and diagnostic areas."
           video={videosFor("home").filter((v) => v.source === "local").map(playerProps)[0]}
         />
 
         {/* Doctor */}
-        <section id="doctor" className="section" aria-labelledby="doctor-h">
+        <section id="doctor" className="section doctor-showcase" aria-labelledby="doctor-h">
           <div className="container doctor-grid">
             <figure className="doctor-photo reveal">
               {hasPortrait ? (
                 <AssetImage
-                  asset={ASSETS.portrait}
-                  sizes="(min-width: 960px) 44vw, 100vw"
+                  asset={ASSETS.homepageDoctorPortrait}
+                  sizes="(min-width: 960px) 40vw, 100vw"
                   className="doctor-img"
                 />
               ) : (
                 <NamePlate />
               )}
             </figure>
-            <div className="doctor-copy">
-              <p className="kicker">Meet your doctor</p>
-              <h2 id="doctor-h" className="h2 h2--xl">Meet Dr. Poonam Jain.</h2>
-              <p className="doctor-role">
-                Medical Director &bull; Senior Ophthalmologist &bull; Oculoplasty Surgeon
-              </p>
+            <div className="doctor-copy doctor-profile-main">
+              <header className="doctor-showcase-head">
+                <p className="kicker">Meet your doctor</p>
+                <h2 id="doctor-h" className="h2 h2--xl">Dr. Poonam <span className="title-secondary">Jain</span></h2>
+                <p className="doctor-role">Medical Director | Senior Ophthalmologist &amp; Oculoplastic Surgeon</p>
+              </header>
               <p className="lead">
-                With 25+ years of experience in eye care, Dr. Poonam Jain leads Namokar
-                Eye &amp; Oculoplasty Centre with a particular focus on oculoplasty, the
-                care of the eyelids, tear passages and the area around the eyes.
+                With over 28 years of clinical and surgical experience, Dr. Poonam Jain is an internationally trained ophthalmologist with specialised expertise in functional, reconstructive and aesthetic oculoplasty.
               </p>
-              <p className="doctor-text">
-                Care at Namokar is doctor-led. You are examined and advised by the
-                doctor, and the discussion is built around your eyes, your concerns and
-                the options that suit you.
-              </p>
-              <dl className="cred-rows">
-                <div>
-                  <dt>Fellowship</dt>
-                  <dd>Oculoplasty, Barraquer Institute, Barcelona</dd>
-                </div>
-                <div>
-                  <dt>Observership</dt>
-                  <dd>Wilmer Eye Institute, Johns Hopkins, Baltimore</dd>
-                </div>
-                <div>
-                  <dt>MS, Ophthalmology</dt>
-                  <dd>Safdarjung Hospital, New Delhi</dd>
-                </div>
-                <div>
-                  <dt>MBBS</dt>
-                  <dd>Maulana Azad Medical College, New Delhi</dd>
-                </div>
-              </dl>
-              <div className="btn-row">
-                {/* Profile page is switched off for now: this opens the contact page. Use LINKS.doctor to restore. */}
-                <Link href={LINKS.contact} className="btn btn--secondary">
-                  Read Dr. Poonam Jain&rsquo;s Full Profile <ArrowRightIcon />
+              <p className="lead">She leads Namokar Eye &amp; Oculoplasty Centre, bringing together comprehensive ophthalmic care, personalised treatment and specialised surgical care for the eyelids and surrounding eye structures.</p>
+              <p><strong>28+</strong> Years of Experience &nbsp;&bull;&nbsp; <strong>Internationally Trained</strong> Oculoplastic Surgeon</p>
+              <div className="doctor-actions">
+                <Link href={online ? `${LINKS.contact}#request` : TEL_HREF} className="btn btn--primary doctor-book">
+                  Book a Consultation <ArrowRightIcon width={18} height={18} />
                 </Link>
-                <Link href={LINKS.about} className="text-link">
-                  About the centre <ArrowRightIcon width={18} height={18} />
+                <Link href={LINKS.doctor} className="btn btn--secondary doctor-read-more">
+                  Know More About Dr. Poonam Jain <ArrowRightIcon width={18} height={18} />
                 </Link>
+              </div>
+              <div className="doctor-details">
+                <section className="doctor-focus" aria-labelledby="doctor-focus-h">
+                  <h3 id="doctor-focus-h">Areas of Expertise</h3>
+                  <ul>
+                    <li><Image className="doctor-clay-icon" src="/images/doctor-expertise-eyelid.webp" alt="" width={64} height={64} /><div><strong>Comprehensive Ophthalmology</strong><span>Diagnosis and management of a wide range of eye conditions.</span></div></li>
+                    <li><Image className="doctor-clay-icon" src="/images/doctor-expertise-tear-passage.webp" alt="" width={64} height={64} /><div><strong>Cataract &amp; Vision Correction</strong><span>Individualised assessment and surgical treatment planning for cataracts and refractive concerns.</span></div></li>
+                    <li><Image className="doctor-clay-icon" src="/images/doctor-expertise-periocular.webp" alt="" width={64} height={64} /><div><strong>Functional &amp; Reconstructive Oculoplasty</strong><span>Specialised care for eyelid abnormalities, ptosis and tear-drainage disorders.</span></div></li>
+                    <li><Image className="doctor-clay-icon" src="/images/doctor-expertise-eye-care.webp" alt="" width={64} height={64} /><div><strong>Aesthetic Oculoplasty</strong><span>Aesthetic eyelid surgery and specialised care for the periocular region.</span></div></li>
+                  </ul>
+                </section>
+                <section className="doctor-timeline" aria-labelledby="doctor-timeline-h">
+                  <h3 id="doctor-timeline-h"><span className="doctor-training-heading-icon" aria-hidden="true"><GraduationCapIcon width={22} height={22} /></span>Qualifications &amp; International Training</h3>
+                  <ol>
+                    <li><strong>Fellowship in Oculoplasty</strong><span>Barraquer Institute, Barcelona, Spain</span></li>
+                    <li><strong>Clinical Observership</strong><span>Wilmer Eye Institute, Johns Hopkins, Baltimore, USA</span></li>
+                    <li><strong>MS Ophthalmology</strong><span>Safdarjung Hospital, New Delhi</span></li>
+                    <li><strong>MBBS</strong><span>Maulana Azad Medical College, New Delhi</span></li>
+                  </ol>
+                </section>
               </div>
             </div>
           </div>
@@ -249,145 +287,128 @@ export default function Home() {
         {/* Doctor-led video shelf: the clinic's own YouTube videos, one player at a time, click to load */}
         <VideoShelf
           videos={videosFor("home").filter((v) => v.source === "youtube").map(playerProps)}
+          featured={videosFor("exams").filter((v) => v.source === "youtube" && v.videoId === "82siQa3LgUY").map(playerProps)[0]}
         />
 
         {/* Oculoplasty */}
-        <section id="oculoplasty" className="section section--graphite" aria-labelledby="oculo-h">
-          <div className="container oculo-grid oculo-grid--solo">
+        <section id="oculoplasty" className="section oculo-section" aria-labelledby="oculo-h">
+          <div className="container oculo-grid">
             <div className="oculo-copy">
-              <p className="kicker">Oculoplasty</p>
-              <h2 id="oculo-h" className="h2">Specialist Oculoplasty for Function &amp; Appearance</h2>
+              <p className="kicker">Specialised Oculoplasty Care</p>
+              <h2 id="oculo-h" className="h2">Advanced Oculoplasty for <span className="title-secondary">Function &amp; Appearance</span></h2>
               <p className="lead">
-                Oculoplasty is a branch of ophthalmology focused on the eyelids, tear
-                passages, eye socket and surrounding eye area. Some concerns affect
-                vision or eye comfort. Others affect appearance. Many involve both.
+                Oculoplasty is a specialised branch of ophthalmology that focuses on the eyelids, tear-drainage system, eye socket and surrounding structures.
               </p>
-              <div className="oculo-cols">
-                <div>
-                  <h3 className="h3">Functional concerns</h3>
-                  <ul className="dash-list">
-                    <li><strong>Drooping eyelids (ptosis)</strong> that make the eye look tired or affect vision</li>
-                    <li><strong>Persistent watering</strong> or tear-drainage problems</li>
-                    <li><strong>Eyelids turning inward or outward</strong></li>
-                    <li><strong>Other eyelid-position</strong> concerns</li>
-                  </ul>
-                  <Link href={LINKS.reconstructive} className="text-link">
-                    Reconstructive oculoplasty <ArrowRightIcon width={18} height={18} />
-                  </Link>
-                </div>
-                <div>
-                  <h3 className="h3">Aesthetic concerns</h3>
-                  <ul className="dash-list">
-                    <li><strong>Heavy upper eyelids</strong></li>
-                    <li><strong>Loose eyelid skin</strong></li>
-                    <li><strong>Under-eye bags</strong></li>
-                    <li><strong>Age-related changes</strong> around the eyes</li>
-                  </ul>
-                  <Link href={LINKS.aesthetic} className="text-link">
-                    Aesthetic oculoplasty <ArrowRightIcon width={18} height={18} />
-                  </Link>
-                </div>
+              <p className="lead">At Namokar, functional, reconstructive and aesthetic oculoplasty combine attention to eye health, eyelid function and individual aesthetic concerns, with treatment planned according to each patient&rsquo;s needs.</p>
+              <div className="oculo-cards">
+                <article className="oculo-card oculo-card--functional">
+                  <div className="oculo-card-body">
+                    <div className="oculo-card-header">
+                      <div className="oculo-card-icon">
+                        <FunctionalConcernIcon />
+                      </div>
+                      <div className="oculo-card-title-group">
+                        <h3 className="oculo-card-title">Functional &amp; Reconstructive Care</h3>
+                        <div className="oculo-card-bar" aria-hidden="true" />
+                      </div>
+                    </div>
+                    <ul className="oculo-check-list">
+                      <li>Drooping eyelids (ptosis)</li>
+                      <li>Persistent watering and tear-drainage disorders</li>
+                      <li>Inward or outward turning eyelids</li>
+                      <li>Eyelid-position abnormalities</li>
+                      <li>Reconstructive eyelid concerns</li>
+                    </ul>
+                  </div>
+                </article>
+                <article className="oculo-card oculo-card--aesthetic">
+                  <div className="oculo-card-body">
+                    <div className="oculo-card-header">
+                      <div className="oculo-card-icon">
+                        <AestheticConcernIcon />
+                      </div>
+                      <div className="oculo-card-title-group">
+                        <h3 className="oculo-card-title">Aesthetic Oculoplasty</h3>
+                        <div className="oculo-card-bar" aria-hidden="true" />
+                      </div>
+                    </div>
+                    <ul className="oculo-check-list">
+                      <li>Excess upper eyelid skin</li>
+                      <li>Loose eyelid skin</li>
+                      <li>Under-eye bags</li>
+                      <li>Age-related periocular changes</li>
+                      <li>Aesthetic eyelid concerns</li>
+                    </ul>
+                  </div>
+                </article>
+              </div>
+              <div className="oculo-links oculo-links--btns">
+                <Link href={LINKS.reconstructive} className="btn btn--primary">
+                  Reconstructive Oculoplasty <ArrowRightIcon width={18} height={18} />
+                </Link>
+                <Link href={LINKS.aesthetic} className="btn btn--outline-light">
+                  Aesthetic Oculoplasty <ArrowRightIcon width={18} height={18} />
+                </Link>
               </div>
               <p className="oculo-note">
-                Dr. Poonam Jain decides whether a procedure is suitable only after
-                examining your eyes and talking through what you hope to achieve.
+                Every treatment begins with a detailed assessment of your eye health, eyelid anatomy and individual concerns. Suitable treatment options, expected outcomes and potential risks are discussed before proceeding.
               </p>
             </div>
+            <figure className="oculo-feature-art">
+              <AssetImage asset={ASSETS.oculoplastyRealExam} fill sizes="(min-width: 960px) 42vw, 100vw" className="oculo-img" />
+              <figcaption>Specialised assessment of the eyelids and surrounding eye structures.</figcaption>
+            </figure>
+          </div>
+          <div className="container oculo-highlights" aria-label="Oculoplasty areas of care">
+            <span><DoctorIcon name="lid" />Specialised Eyelid Care</span>
+            <span><DoctorIcon name="drop" />Tear Drainage Care</span>
+            <span><DoctorIcon name="eye" />Orbital Care</span>
+            <span><DoctorIcon name="medical" />Periocular Aesthetics</span>
           </div>
         </section>
 
         {/* Why Namokar */}
-        <section id="why" className="section" aria-labelledby="why-h">
-          <div className="container why-grid">
-            <div className="section-head reveal">
-              <p className="kicker">Why Namokar</p>
-              <h2 id="why-h" className="h2">Why Patients Choose Namokar</h2>
-              <p className="why-foot">
-                Doctor-led consultations &bull; Ashok Vihar, New Delhi &bull; Comprehensive eye care
-                and oculoplasty under one centre
-              </p>
+        <section id="why" className="why-section" aria-labelledby="why-h">
+          <div className="why-hands-backdrop" aria-hidden="true">
+            <AssetImage asset={ASSETS.whyCentreBackground} sizes="(min-width: 960px) 1100px, 100vw" className="why-hands-image" alt="" />
+          </div>
+          <div className="container why-shell">
+            <header className="why-intro reveal">
+              <p className="kicker why-kicker">Why Namokar</p>
+              <h2 id="why-h" className="h2 why-h2">Why Patients <span className="title-secondary">Choose Namokar</span></h2>
+              <p className="why-foot">Comprehensive eye care and specialised oculoplasty, guided by clinical experience, international training and a personalised approach to every patient.</p>
+            </header>
+            <div className="why-cards">
+                {HOME_WHY.map((w, i) => {
+                  const iconName = (["award", "eye", "cap", "team"] as const)[i];
+                  return (
+                    <article key={w.title} className="why-card">
+                      <div className="why-card-icon">
+                        <DoctorIcon name={iconName} />
+                      </div>
+                      <h3 className="why-card-title">{w.title}</h3>
+                      <p className="why-card-text">{w.text}</p>
+                    </article>
+                  );
+                })}
             </div>
-            <ol className="why-list">
-              {HOME_WHY.map((w, i) => (
-                <li key={w.title} className="why-row">
-                  <span className="why-no" aria-hidden="true">0{i + 1}</span>
-                  <div>
-                    <h3 className="h3">{w.title}</h3>
-                    <p>{w.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
           </div>
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="section section--porcelain" aria-labelledby="faq-h">
-          <div className="container faq-grid">
-            <div className="section-head reveal">
-              <p className="kicker">Common questions</p>
-              <h2 id="faq-h" className="h2">Questions patients often ask</h2>
-              <p className="lead">
-                This is general information. Your own eyes need to be examined before
-                anyone can advise you.
-              </p>
-            </div>
-            <div className="faq-list">
-              {faqs(online).map((f) => (
-                <details key={f.q} className="faq">
-                  <summary>
-                    <span>{f.q}</span>
-                    <PlusIcon className="faq-plus" />
-                  </summary>
-                  <p>{f.a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
+        <HomeFaqSection items={faqs} />
 
-        {/* Final CTA */}
-        <section id="contact" className="cta" aria-labelledby="cta-h">
-          <div className="container cta-inner">
-            <div>
-              <h2 id="cta-h" className="h2">Have an Eye Concern? Start With a Consultation.</h2>
-              <p className="lead">
-                Whether you&rsquo;re looking for a routine eye check-up, cataract evaluation,
-                glaucoma monitoring or advice about an eyelid or watering-eye concern, the
-                first step is an examination.{" "}
-                {online
-                  ? "Send a request or call us and we will help you find a suitable time."
-                  : "Call us and we will help you find a suitable time."}
-              </p>
-              <p className="cta-place">
-                <PinIcon />
-                <span>
-                  {SITE.address.lines.join(", ")}. {SITE.address.landmark}.
-                </span>
-              </p>
-              <p className="cta-place">
-                <PhoneIcon />
-                <a href={TEL_HREF}>{SITE.phone.display}</a>
-              </p>
-            </div>
-            <div className="cta-actions">
-              <BookButton online={online} />
-              <SecondaryContact online={online} className="btn btn--outline-light" />
-              <a
-                href={MAPS_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link text-link--light"
-              >
-                Get directions
-                <ArrowRightIcon width={18} height={18} />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </div>
-          </div>
-        </section>
+        {/* Final CTA: Consultation & Slit-lamp Section */}
+        <HomeCta
+          online={online}
+          kicker="Personalised Eye Care"
+          heading="See Better. Look Better."
+          subheading="Book Your Consultation Today"
+          desc="Whether you need a routine eye examination, specialised eye treatment or aesthetic eyelid care, begin with a personalised consultation at Namokar Eye & Oculoplasty Centre."
+          phoneBookingLabel="Book a Consultation"
+        />
       </main>
-      <HomeAppointmentPopup />
+      {online && PRIVACY_URL && <HomeAppointmentPopup privacyUrl={PRIVACY_URL} />}
     </>
   );
 }

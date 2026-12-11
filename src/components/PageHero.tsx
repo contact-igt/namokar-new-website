@@ -1,3 +1,4 @@
+import HeadingText from "@/components/HeadingText";
 import type { ReactNode } from "react";
 import Breadcrumb from "./Breadcrumb";
 import Parallax from "./motion/Parallax";
@@ -17,6 +18,7 @@ export default function PageHero({
   mediaCaption,
   mediaLabel,
   aside,
+  below,
   long = false,
 }: {
   crumb: string;
@@ -30,6 +32,8 @@ export default function PageHero({
   /** Small label above the photo caption; defaults to the page name. */
   mediaLabel?: string;
   aside?: ReactNode;
+  /** Optional content immediately below the hero grid, inside the same section. */
+  below?: ReactNode;
   /** A longer headline and intro: set a little smaller so the copy stays level with the photograph. */
   long?: boolean;
 }) {
@@ -40,7 +44,7 @@ export default function PageHero({
         <div className="page-hero-copy">
           <Breadcrumb current={crumb} trail={trail} />
           {eyebrow && <p className="page-eyebrow">{eyebrow}</p>}
-          <h1 className="page-title">{title}</h1>
+          <h1 className="page-title"><HeadingText>{title}</HeadingText></h1>
           <p className="page-lead">{lead}</p>
           {actions && <div className="page-actions">{actions}</div>}
         </div>
@@ -57,6 +61,7 @@ export default function PageHero({
         )}
         {!media && aside}
       </div>
+      {below && <div className="container page-hero-below">{below}</div>}
     </section>
   );
 }

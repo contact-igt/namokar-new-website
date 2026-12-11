@@ -1,0 +1,2066 @@
+/* Refined Scoped CSS for the Glaucoma Management Page */
+
+.page {
+  --glaucoma-teal: #073f46;
+  --glaucoma-teal-dark: #052c31;
+  --glaucoma-orange: #c45110;
+  --glaucoma-orange-hover: #ad440a;
+  --glaucoma-peach: #fff0e5;
+  --glaucoma-peach-light: #fff8f1;
+  --glaucoma-border-warm: #f2ded1;
+  --glaucoma-card-bg: #ffffff;
+  --glaucoma-ink: #203f46;
+  --glaucoma-ink-soft: #4d6066;
+
+  color: var(--glaucoma-ink);
+  background-color: var(--glaucoma-peach-light);
+  font-family: var(--font-body);
+  /* Clip decorative overflow without creating a scroll container for the FAQ. */
+  overflow-x: clip;
+}
+
+.page :global(.container) {
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3.5vw, 48px);
+}
+
+.page h1,
+.page h2,
+.page h3 {
+  margin: 0;
+  color: var(--glaucoma-teal);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.page h2 {
+  font-size: clamp(2.1rem, 3.2vw, 2.9rem);
+}
+
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 3px solid var(--glaucoma-orange);
+  outline-offset: 3px;
+}
+
+/* Common Section Eyebrow / Kicker */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  color: var(--glaucoma-orange);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--glaucoma-orange);
+  border-radius: 2px;
+}
+
+/* Center Head for Sections */
+.centerHead {
+  width: min(100%, 880px);
+  margin: 0 auto clamp(32px, 4vw, 48px);
+  text-align: center;
+}
+
+.centerHead .eyebrow {
+  justify-content: center;
+}
+
+.leadText {
+  max-width: 68ch;
+  margin: 14px auto 0;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.65;
+  color: var(--glaucoma-ink-soft);
+}
+
+/* ==================================================
+   1. HERO SECTION
+   ================================================== */
+.heroWrapper {
+  width: 100%;
+  position: relative;
+  background-color: #fffaf5;
+}
+
+.heroSection {
+  composes: hero from "../../components/ServiceHeroWaves.module.css";
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - var(--header-h, 84px));
+  min-height: calc(100dvh - var(--header-h, 84px));
+  max-height: 840px;
+  overflow: hidden;
+  padding: clamp(24px, 2.4vw, 32px) 0 clamp(20px, 2.2vw, 28px);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+
+}
+
+/* The full-width raster frame defines the photo edge, as in the reference banners. */
+.heroRightVisual {
+  position: absolute;
+  inset: 18% 0 0 auto;
+  width: 58%;
+  height: 82%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.heroRightImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 25% 45%;
+}
+
+/* Main Container: fills hero section */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 3.5vw, 44px);
+  width: 100%;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(20px, 2.5vw, 36px);
+  box-sizing: border-box;
+}
+
+/* 2-Column Hero Layout */
+.mainLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(24px, 3.2vw, 48px);
+  align-items: stretch;
+  flex: 1 1 auto;
+}
+
+/* Left Column Text */
+.colText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 580px;
+  z-index: 2;
+}
+
+.breadcrumbWrap {
+  margin-bottom: clamp(14px, 1.8vw, 22px);
+}
+
+.breadcrumbWrap :global(.crumbs) {
+  margin-bottom: 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.breadcrumbWrap :global(.crumbs ol) {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumbWrap :global(.crumbs li) {
+  display: inline-flex;
+  align-items: center;
+}
+
+.breadcrumbWrap :global(.crumbs li+li::before) {
+  content: ">";
+  color: #b85d19;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-inline: 8px;
+}
+
+.breadcrumbWrap :global(.crumbs a) {
+  color: #52606d;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.breadcrumbWrap :global(.crumbs a:hover) {
+  color: #b85d19;
+}
+
+.breadcrumbWrap :global(.crumbs [aria-current="page"]) {
+  color: #073f46;
+  font-weight: 600;
+}
+
+/* Kicker with orange bar */
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #b85d19;
+  margin-bottom: 14px;
+}
+
+.kickerBar {
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background: #b85d19;
+  border-radius: 1px;
+}
+
+/* Heading: 2 balanced lines, single dark teal colour */
+.heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2.35rem, 3.8vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.12;
+  color: #073f46;
+  margin: 0 0 16px 0;
+  letter-spacing: -0.025em;
+  display: flex;
+  flex-direction: column;
+}
+
+.heading span {
+  display: block;
+}
+
+/* Body lead paragraph */
+.lead {
+  font-size: clamp(1.02rem, 1.15vw, 1.1rem);
+  line-height: 1.55;
+  color: #52606d;
+  max-width: 490px;
+  margin: 0 0 28px 0;
+}
+
+/* Action buttons */
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btnPrimary {
+  background: #b85d19 !important;
+  color: #ffffff !important;
+  border-radius: 9999px !important;
+  padding: 13px 26px !important;
+  font-size: 0.96rem !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  box-shadow: 0 4px 14px rgba(184, 93, 25, 0.28) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+  text-decoration: none !important;
+}
+
+.btnPrimary:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(184, 93, 25, 0.38) !important;
+  color: #ffffff !important;
+}
+
+.btnSecondary {
+  background: #ffffff !important;
+  color: #0f2c3b !important;
+  border: 1.5px solid rgba(15, 44, 59, 0.35) !important;
+  border-radius: 9999px !important;
+  padding: 12.5px 24px !important;
+  font-size: 0.96rem !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  transition: all 0.2s ease !important;
+  text-decoration: none !important;
+}
+
+.btnSecondary:hover {
+  border-color: #b85d19 !important;
+  color: #b85d19 !important;
+  transform: translateY(-2px) !important;
+}
+
+.btnArrow {
+  flex: 0 0 auto;
+  color: #b85d19;
+}
+
+/* Right Column: Visual Area & Floating Badge */
+.colVisual {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  height: 100%;
+  padding-bottom: 8px;
+  position: relative;
+  z-index: 2;
+}
+
+.badgeWrap {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  width: 100%;
+  margin-right: clamp(10px, 3.5vw, 48px);
+}
+
+.infoBadge {
+  background: #ffffff;
+  border-radius: 9999px;
+  padding: 10px 22px 10px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 10px 28px rgba(15, 44, 59, 0.1);
+  border: 1px solid rgba(240, 217, 203, 0.6);
+}
+
+.badgeIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fdeee2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b85d19;
+  flex-shrink: 0;
+}
+
+.badgeDivider {
+  width: 1px;
+  height: 32px;
+  background: rgba(15, 44, 59, 0.15);
+  flex-shrink: 0;
+}
+
+.badgeText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.badgeText strong {
+  color: #073f46;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.badgeText span {
+  color: #52606d;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* Bottom row of 4 trust cards */
+.trustCards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 18px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  z-index: 2;
+}
+
+.trustCard {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 4px 18px rgba(15, 44, 59, 0.05);
+  border: 1px solid rgba(240, 217, 203, 0.6);
+  min-height: 72px;
+  box-sizing: border-box;
+}
+
+.trustIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b85d19;
+  flex-shrink: 0;
+}
+
+.trustCard strong {
+  color: #073f46;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Tablet Layout */
+@media (max-width: 1024px) {
+  .heroSection {
+    min-height: auto;
+    max-height: none;
+    padding: 36px 0 32px;
+  }
+
+  .trustCards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile & Small Screen Layout */
+@media (max-width: 959px) {
+  .heroSection {
+    min-height: auto;
+    max-height: none;
+    padding: 0 0 28px;
+  }
+
+  .mainLayout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .heroRightVisual {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: none;
+    height: clamp(260px, 60vw, 420px);
+    margin-bottom: 24px;
+    mask-image: var(--service-banner-fade);
+  }
+
+  .heroRightImg {
+    object-position: center 35%;
+  }
+
+  .colVisual {
+    min-height: auto;
+    align-items: flex-start;
+    padding-bottom: 0;
+  }
+
+  .badgeWrap {
+    justify-content: flex-start;
+    margin-right: 0;
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btnPrimary,
+  .btnSecondary {
+    justify-content: center;
+  }
+
+  .trustCards {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .infoBadge {
+    border-radius: 16px;
+    padding: 12px 16px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* ==================================================
+   2. “WHAT IS GLAUCOMA?” (OVERVIEW)
+   ================================================== */
+.overviewSection {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding-block: clamp(56px, 5.8vw, 88px) clamp(36px, 4vw, 60px);
+  background-color: #fffaf5;
+}
+
+.overviewBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.overviewBgImg {
+  object-fit: cover;
+  object-position: left center;
+  width: 100%;
+  height: 100%;
+}
+
+.mobileBgProtection {
+  display: none;
+}
+
+.overviewGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 64px);
+  position: relative;
+  z-index: 2;
+}
+
+.overviewSpacer {
+  min-height: 420px;
+}
+
+.overviewContent {
+  width: 100%;
+  max-width: 580px;
+  margin-inline: 0 auto;
+  text-align: left;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #b85d19;
+  margin-bottom: 12px;
+}
+
+.kickerBar {
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background: #b85d19;
+  border-radius: 1px;
+}
+
+.overviewHeading {
+  margin: 0 0 20px;
+  font-family: var(--font-heading);
+  font-size: clamp(2.35rem, 3.6vw, 3.3rem);
+  font-weight: 800;
+  line-height: 1.12;
+  color: #073f46;
+  letter-spacing: -0.02em;
+}
+
+.overviewText {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: clamp(0.98rem, 1.12vw, 1.05rem);
+  line-height: 1.62;
+  color: #52606d;
+}
+
+.overviewText p {
+  margin: 0;
+  text-align: left;
+  color: #52606d;
+}
+
+.overviewText strong {
+  font-weight: 700;
+  color: #073f46;
+}
+
+.overviewCallout {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  border-left: 3.5px solid #b85d19;
+  border-radius: 0 14px 14px 0;
+  background: #fff3ea;
+  box-shadow: 0 4px 14px rgba(184, 93, 25, 0.04);
+  margin: 2px 0;
+}
+
+.calloutIconWrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fdeee2;
+  color: #b85d19;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.calloutText {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.52;
+  color: #344b52;
+}
+
+.calloutText strong {
+  color: #073f46;
+  font-weight: 700;
+}
+
+/* Three compact educational feature cards across bottom */
+.overviewFeatures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 22px);
+  margin-top: clamp(36px, 4vw, 48px);
+  position: relative;
+  z-index: 2;
+}
+
+.overviewFeatures article {
+  background: #ffffff;
+  border: 1px solid rgba(240, 217, 203, 0.75);
+  border-radius: 16px;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 4px 18px rgba(15, 44, 59, 0.05);
+  min-height: 96px;
+  box-sizing: border-box;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.overviewFeatures article:hover {
+  transform: translateY(-2px);
+  border-color: #ebd0be;
+  box-shadow: 0 8px 24px rgba(15, 44, 59, 0.09);
+}
+
+.featureIconWrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fdeee2;
+  color: #b85d19;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.featureContent {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+}
+
+.featureContent strong {
+  font-family: var(--font-heading);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #073f46;
+  line-height: 1.25;
+}
+
+.featureContent p {
+  margin: 0;
+  color: #52606d;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+/* ==================================================
+   3. “WHY CHECKUPS MATTER” (EARLY / SILENT)
+   ================================================== */
+.earlySection {
+  position: relative;
+  padding-block: clamp(36px, 4.5vw, 64px);
+  background: transparent;
+  overflow: hidden;
+}
+
+.earlyPanel {
+  max-width: 1320px;
+  margin-inline: auto;
+  border-radius: clamp(24px, 3.5vw, 36px);
+  overflow: hidden;
+  position: relative;
+  background: var(--namokar-dark-section-background);
+  padding: clamp(52px, 6.5vw, 88px) clamp(24px, 5vw, 72px);
+  box-shadow: 0 20px 50px -16px rgba(5, 56, 62, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.earlyContent {
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.earlyContent .eyebrow {
+  color: #f7a97b;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.earlyContent .eyebrow::before {
+  background: #f7a97b;
+}
+
+.earlySection h2,
+.earlyHeading {
+  margin: 0 auto 18px;
+  font-size: clamp(1.95rem, 3.1vw, 2.75rem);
+  line-height: 1.2;
+  color: #ffffff !important;
+  text-align: center;
+  max-width: 100%;
+}
+
+.earlyLead {
+  margin: 0 auto;
+  font-size: clamp(1.02rem, 1.25vw, 1.15rem);
+  line-height: 1.68;
+  color: #e5f1f3;
+  text-align: center;
+  max-width: 65ch;
+}
+
+/* ==================================================
+   4. “SIGNS TO NOTICE” SECTION & NOTE BOX
+   ================================================== */
+.signsSection {
+  padding-block: clamp(64px, 7vw, 100px);
+  background-color: #fff8f1;
+  position: relative;
+  overflow: hidden;
+}
+
+.signsSection::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/images/Modern Phoropter in Soft Peach Clinic.png");
+  background-position: left center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0.95;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.signsSection > :global(.container) {
+  position: relative;
+  z-index: 1;
+}
+
+.signsSection .leadText {
+  color: #1a3a44;
+  font-weight: 500;
+}
+
+.signsLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 4vw, 64px);
+  align-items: center;
+  margin-bottom: clamp(28px, 3.5vw, 42px);
+  position: relative;
+  z-index: 1;
+}
+
+.signsVisualSpacer {
+  min-height: 440px;
+}
+
+.signsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+  max-width: 600px;
+  justify-self: end;
+  margin-left: auto;
+}
+
+.signCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid var(--glaucoma-border-warm);
+  box-shadow: 0 4px 14px -4px rgba(108, 67, 40, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.signCard:hover {
+  transform: translateY(-2px);
+  border-color: #ebd0be;
+  box-shadow: 0 8px 20px -6px rgba(108, 67, 40, 0.12);
+}
+
+.signIconWrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--glaucoma-peach);
+  color: var(--glaucoma-orange);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.signIconWrap svg {
+  width: 22px;
+  height: 22px;
+}
+
+.signContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.signTitle {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #0c2b33;
+}
+
+.signText {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #1e3b44;
+  font-weight: 450;
+}
+
+/* Clean Integrated Note Box */
+.signsNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--glaucoma-border-warm);
+  box-shadow: 0 6px 20px -8px rgba(108, 67, 40, 0.08);
+  text-align: start;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: #1e3b44;
+}
+
+.signsNote strong {
+  color: var(--glaucoma-orange);
+}
+
+/* ==================================================
+   5. “COMMON TYPES OF GLAUCOMA”
+   ================================================== */
+.typesSection {
+  padding-block: clamp(60px, 7vw, 96px);
+  background: #fffaf6 url("/images/Soft Peach Wave Background.png") center / cover no-repeat;
+  position: relative;
+}
+
+.typesLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 4vw, 56px);
+  align-items: center;
+  margin-bottom: clamp(28px, 3.5vw, 40px);
+}
+
+.typesGlobeCard {
+  text-align: center;
+}
+
+.typesGlobeImg {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  border-radius: 24px;
+  box-shadow: 0 16px 36px -12px rgba(108, 67, 40, 0.18);
+  border: 3px solid #ffffff;
+  display: block;
+  margin: 0 auto;
+}
+
+.typesGlobeCaption {
+  margin-top: 14px;
+  font-size: 0.86rem;
+  color: #697c82;
+  line-height: 1.45;
+}
+
+.typesGlobeCaption strong {
+  display: block;
+  color: var(--glaucoma-teal);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.typesCards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.typeCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 22px 24px;
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid var(--glaucoma-border-warm);
+  box-shadow: 0 6px 20px -8px rgba(108, 67, 40, 0.07);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.typeCard:hover {
+  transform: translateY(-2px);
+  border-color: #ebd0be;
+  box-shadow: 0 10px 24px -8px rgba(108, 67, 40, 0.12);
+}
+
+.typeCardBadge {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--glaucoma-peach);
+  color: var(--glaucoma-orange);
+  font-size: 0.95rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.typeCardBody {
+  flex: 1;
+}
+
+.typeCardTitle {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--glaucoma-teal);
+}
+
+.typeCardText {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--glaucoma-ink-soft);
+}
+
+.sectionNote {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border-inline-start: 3px solid #c65a19;
+  border-radius: 8px;
+  background: #fff7f0;
+  color: var(--glaucoma-ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.emergencyWarning {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 960px;
+  margin: 16px auto 0;
+  padding: 16px 24px;
+  border-radius: 16px;
+  background: #fff4ed;
+  border: 1.5px solid #f6cfb5;
+  box-shadow: 0 6px 18px -8px rgba(196, 81, 16, 0.15);
+}
+
+.emergencyIcon {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  color: var(--glaucoma-orange);
+  flex-shrink: 0;
+}
+
+.emergencyText {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #7a2f07;
+}
+
+/* ==================================================
+   6. “DIAGNOSIS AND MONITORING”
+   ================================================== */
+.monitoringSection {
+  padding-block: clamp(64px, 7vw, 100px);
+  background: #fff8f1 url("/images/Soft Peach Wave Background.png") center / cover no-repeat;
+  position: relative;
+}
+
+.monitoringHeaderWrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 56px);
+  align-items: stretch;
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.monitoringCopy {
+  max-width: 640px;
+}
+
+.monitoringCopy .eyebrow {
+  margin-bottom: 12px;
+}
+
+.monitoringCopy h2 {
+  margin: 0 0 16px;
+  color: var(--glaucoma-teal);
+}
+
+.monitoringCopy .leadText {
+  margin: 0;
+  max-width: 58ch;
+  text-align: left;
+}
+
+.monitoringPhoto {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 14px 32px -12px rgba(108, 67, 40, 0.2);
+  margin: 0;
+}
+
+.monitoringImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+  display: block;
+}
+
+.testGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.testCard {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid var(--glaucoma-border-warm);
+  box-shadow: 0 6px 20px -8px rgba(108, 67, 40, 0.07);
+  padding: 24px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.testCard:hover {
+  transform: translateY(-3px);
+  border-color: #ebd0be;
+  box-shadow: 0 10px 24px -8px rgba(108, 67, 40, 0.12);
+}
+
+.testNumber {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--glaucoma-peach);
+  color: var(--glaucoma-orange);
+  font-size: 1rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+}
+
+.testTitle {
+  margin: 0 0 8px;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--glaucoma-teal);
+}
+
+.testText {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--glaucoma-ink-soft);
+}
+
+/* ==================================================
+   7. “HOW GLAUCOMA IS TREATED”
+   ================================================== */
+.treatmentSection {
+  padding-block: clamp(64px, 7vw, 100px);
+  background: #fffaf6 url("/images/Soft Peach Wave Background.png") center / cover no-repeat;
+  position: relative;
+}
+
+.treatmentGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.5vw, 28px);
+  margin: 0 0 clamp(28px, 3.5vw, 42px);
+  padding: 0;
+  list-style: none;
+}
+
+.treatmentCard {
+  background: #ffffff;
+  border-radius: 22px;
+  border: 1px solid var(--glaucoma-border-warm);
+  box-shadow: 0 10px 28px -10px rgba(108, 67, 40, 0.1);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.treatmentCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px -10px rgba(108, 67, 40, 0.16);
+}
+
+.treatmentPhotoWrap {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  background-color: #f7ebe1;
+}
+
+.treatmentImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.treatmentBody {
+  padding: 22px 24px 26px;
+}
+
+.treatmentIconBadge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--glaucoma-peach);
+  color: var(--glaucoma-orange);
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+}
+
+.treatmentIconBadge svg {
+  width: 22px;
+  height: 22px;
+}
+
+.treatmentTitle {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--glaucoma-teal);
+}
+
+.treatmentText {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: var(--glaucoma-ink-soft);
+}
+
+.treatmentCallout {
+  display: grid;
+  gap: 12px;
+}
+
+.treatmentCallout p {
+  margin: 0;
+}
+
+.treatmentCallout details {
+  border-top: 1px solid var(--glaucoma-border-warm);
+  padding-top: 12px;
+}
+
+.treatmentCallout summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.treatmentCallout details p,
+.treatmentCallout details ul {
+  margin-block: 8px 0;
+}
+
+.treatmentCallout details ul {
+  padding-inline-start: 1.25em;
+  list-style: disc;
+}
+
+/* ==================================================
+   8. “KNOW THE SIGNS” (AWARENESS)
+   ================================================== */
+.awarenessSection {
+  padding-block: clamp(64px, 7vw, 100px);
+  background: var(--namokar-dark-section-background);
+  color: #ffffff;
+  position: relative;
+}
+
+.awarenessSection h2 {
+  color: #ffffff;
+}
+
+.awarenessSection .eyebrow {
+  color: #f7a97b;
+}
+
+.awarenessSection .eyebrow::before {
+  background: #f7a97b;
+}
+
+.awarenessGrid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.awarenessItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: #e8f4f6;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.awarenessItem:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.awarenessMarker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #f7a97b;
+  flex-shrink: 0;
+}
+
+/* Urgent Warning Box occupying the 8th slot in row 4 */
+.awarenessAlertBox {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: rgba(196, 81, 16, 0.28);
+  border: 1.5px solid #d86927;
+  color: #ffeedf;
+  font-size: 0.93rem;
+  line-height: 1.48;
+}
+
+.awarenessAlertBox strong {
+  color: #ffab70;
+  display: block;
+}
+
+/* ==================================================
+   9. “WHAT TO EXPECT” (GUIDED JOURNEY FLOW)
+   ================================================== */
+.journeySection {
+  padding-block: clamp(68px, 7.5vw, 105px);
+  background: #fff8f1 url("/images/Soft Peach Wave Background.png") center / cover no-repeat;
+  position: relative;
+  overflow: hidden;
+}
+
+.journeySection > :global(.container) {
+  max-width: 1580px;
+}
+
+.journeySection .centerHead {
+  width: min(100%, 960px);
+}
+
+.journeySection .eyebrow {
+  font-size: 0.86rem;
+}
+
+.journeySection h2 {
+  font-size: clamp(2.2rem, 3.5vw, 3.15rem);
+}
+
+.journeySection .leadText {
+  font-size: clamp(1.05rem, 1.35vw, 1.22rem);
+}
+
+.journeyFlow {
+  --flow-gap: 16px;
+  --journey-circle-size: 140px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--flow-gap);
+  align-items: flex-start;
+  max-width: 1480px;
+  margin: clamp(32px, 4vw, 48px) auto 0;
+  position: relative;
+}
+
+.journeyStep {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.journeyCircleWrap {
+  position: relative;
+  width: var(--journey-circle-size);
+  height: var(--journey-circle-size);
+  margin-bottom: 16px;
+}
+
+.journeyCircleImg {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #ffffff;
+  box-shadow: 0 10px 24px -6px rgba(196, 81, 16, 0.24);
+  display: block;
+}
+
+.journeyBadge {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e26c21 0%, #c45110 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  display: grid;
+  place-items: center;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 4px 10px rgba(196, 81, 16, 0.35);
+  z-index: 2;
+}
+
+/* Connecting Chevron Arrow — exactly centered in the gap between neighboring circles */
+.journeyArrow {
+  position: absolute;
+  top: calc(var(--journey-circle-size) / 2);
+  right: calc(-0.5 * var(--flow-gap));
+  transform: translate(50%, -50%);
+  color: var(--glaucoma-orange);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -2px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.journeyConnector {
+  display: none;
+}
+
+.journeyTitle {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--glaucoma-teal);
+  min-height: 2.4em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.journeyText {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--glaucoma-ink-soft);
+  max-width: 200px;
+}
+
+/* ==================================================
+   8. “SEE IT EXPLAINED” HEADER CENTERING (MATCHING TREATMENT STYLE)
+   ================================================== */
+.explained {
+  background: #fff8f1 url("/images/Soft Peach Wave Background.png") center / cover no-repeat;
+}
+
+.explained :global(.clin-head) {
+  width: min(100%, 880px);
+  margin: 0 auto clamp(32px, 4vw, 48px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.explained :global(.clin-head .kicker) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--glaucoma-orange, #d66b1f);
+  margin: 0 auto 12px;
+  text-align: center;
+}
+
+.explained :global(.clin-head .kicker)::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 2px;
+  background-color: var(--glaucoma-orange, #d66b1f);
+  border-radius: 2px;
+}
+
+.explained :global(.clin-head h2) {
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--glaucoma-teal, #0c2b33);
+  margin: 0 auto 14px;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.explained :global(.clin-head .lead) {
+  max-width: 68ch;
+  margin: 0 auto;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.65;
+  color: var(--glaucoma-ink-soft, #48656e);
+  text-align: center;
+}
+
+/* ==================================================
+   VIDEO SECTION (RESTORED REFERENCE DESIGN)
+   ================================================== */
+.videoSection {
+  padding-block: clamp(64px, 7vw, 96px);
+  background: #fff8f1 url("/images/Soft Peach Wave Background.png") center / cover no-repeat;
+  position: relative;
+}
+
+.videoGrid {
+  max-width: 1080px;
+  margin: clamp(32px, 4vw, 48px) auto 0;
+}
+
+.refVideoCard {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid var(--glaucoma-border-warm, #ebd0be);
+  box-shadow: 0 10px 30px -8px rgba(108, 67, 40, 0.08);
+  padding: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.refVideoFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #0b3033;
+  box-shadow: 0 10px 28px -8px rgba(12, 43, 51, 0.16);
+}
+
+.refVideoPosterBtn {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.refVideoThumb {
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.refVideoPosterBtn:hover .refVideoThumb {
+  transform: scale(1.03);
+}
+
+.refPlayButton {
+  position: relative;
+  z-index: 2;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(18, 36, 42, 0.78);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.refVideoPosterBtn:hover .refPlayButton {
+  transform: scale(1.1);
+  background: rgba(214, 107, 31, 0.9);
+}
+
+.refPlayButton svg {
+  margin-left: 3px;
+}
+
+.refVideoIframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.refVideoBody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px 8px 6px;
+  width: 100%;
+  flex: 1 1 auto;
+}
+
+.refVideoKicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--glaucoma-orange, #d66b1f);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.refVideoTitle {
+  font-size: clamp(1.08rem, 1.35vw, 1.25rem);
+  font-weight: 700;
+  color: var(--glaucoma-teal, #0c2b33);
+  margin: 0 0 6px;
+  text-align: center;
+}
+
+.refVideoDesc {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--glaucoma-ink-soft, #48656e);
+  margin: 0 0 16px;
+  max-width: 44ch;
+  text-align: center;
+}
+
+.refVideoAction {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+  margin-top: auto;
+}
+
+.refYoutubeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 24px;
+  background: #fff8f5;
+  border: 1.5px solid #d46b4f;
+  border-radius: 9999px;
+  color: #1a2c33;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px -2px rgba(212, 107, 79, 0.12);
+}
+
+.refYoutubeBtn:hover {
+  background: #fdeee6;
+  border-color: #c45537;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px -2px rgba(212, 107, 79, 0.22);
+}
+
+.youtubeSvg {
+  flex-shrink: 0;
+}
+
+.refVideoNote {
+  font-size: 0.78rem;
+  color: #728a93;
+  margin: 4px 0 0;
+  text-align: center;
+  max-width: 42ch;
+}
+
+/* ==================================================
+   FAQ SECTION (CENTERED ACCORDION WITH PEACH WAVE BG)
+   ================================================== */
+.faqSection {
+  padding-block: clamp(64px, 7vw, 96px);
+  background: #fff8f1 url("/images/Soft Peach Wave Background.png") center / cover no-repeat;
+  position: relative;
+}
+
+.faqWrap {
+  max-width: 900px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 3.5vw, 40px);
+}
+
+.faqList {
+  width: 100%;
+}
+
+.faqList :global(.faq-list) {
+  border-top: 1px solid var(--glaucoma-line);
+}
+
+/* ==================================================
+   CONSULTATION CTA SECTION (RESTORED PREVIOUS DESIGN)
+   ================================================== */
+.ctaSection {
+  padding-block: clamp(60px, 7vw, 96px);
+  background: transparent;
+  position: relative;
+}
+
+.ctaPanel {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  border-radius: 28px;
+  overflow: hidden;
+  background: linear-gradient(110deg, #fff2e8 0%, #fff8f2 50%, #ffffff 100%);
+  border: 1px solid rgba(217, 99, 24, 0.16);
+  box-shadow: 0 16px 40px -12px rgba(108, 67, 40, 0.1);
+  min-height: 360px;
+}
+
+.ctaVisual {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  margin: 0;
+  overflow: hidden;
+  background: #fff4ec;
+}
+
+.ctaVisual::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, rgba(255, 248, 242, 0.9));
+  pointer-events: none;
+}
+
+.ctaImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 25% center;
+  display: block;
+}
+
+.ctaCopy {
+  padding: clamp(32px, 5vw, 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.ctaTitle {
+  margin: 0 0 14px;
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  line-height: 1.15;
+  color: var(--glaucoma-teal);
+}
+
+.ctaLead {
+  margin: 0 0 28px;
+  font-size: clamp(1.02rem, 1.25vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--glaucoma-ink-soft);
+  max-width: 48ch;
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+/* ==================================================
+   RESPONSIVE BREAKPOINTS
+   ================================================== */
+
+@media (max-width: 1100px) {
+  .signsLayout,
+  .typesLayout,
+  .monitoringHeaderWrap {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .monitoringPhoto {
+    height: clamp(260px, 42vw, 380px);
+    min-height: unset;
+  }
+
+  .testGrid,
+  .treatmentGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .journeyFlow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 16px;
+  }
+
+  .journeyArrow {
+    display: none;
+  }
+}
+
+@media (max-width: 959px) {
+  .hero {
+    min-height: auto;
+    display: block;
+    padding-top: clamp(20px, 3.5vw, 32px);
+    padding-bottom: clamp(28px, 4.5vw, 42px);
+  }
+
+  .breadcrumbWrap {
+    margin-bottom: 12px;
+  }
+
+  .heroGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .heroCopy {
+    display: contents;
+  }
+
+  .eyebrow {
+    order: 1;
+    margin-bottom: 10px;
+  }
+
+  .heroTitle {
+    order: 2;
+    margin-bottom: 14px;
+    font-size: clamp(2.1rem, 6.8vw, 2.85rem);
+    line-height: 1.12;
+  }
+
+  .heroLead {
+    order: 3;
+    margin-bottom: 16px;
+    max-width: 100%;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .heroMediaWrapper {
+    order: 4;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10.5;
+    height: auto;
+    border-radius: 20px;
+    margin: 0 0 16px 0;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(7, 63, 70, 0.08);
+    border: 1px solid var(--glaucoma-border-warm, #f2ded1);
+  }
+
+  .heroMediaWrapper::before {
+    display: none;
+  }
+
+  .heroPhotoImg {
+    object-position: center center;
+    object-fit: cover;
+  }
+
+  .heroFeatureRow {
+    order: 5;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 16px;
+    padding: 12px 8px;
+    background: #ffffff;
+    border: 1px solid var(--glaucoma-border-warm, #f2ded1);
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(7, 63, 70, 0.04);
+    box-sizing: border-box;
+  }
+
+  .heroFeatureItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+    padding: 2px;
+  }
+
+  .heroFeatureIcon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .heroFeatureText {
+    align-items: center;
+    text-align: center;
+    font-size: clamp(0.72rem, 2.4vw, 0.82rem);
+    line-height: 1.22;
+    font-weight: 700;
+  }
+
+  .heroFeatureDivider {
+    display: none;
+  }
+
+  .heroActions {
+    order: 6;
+    margin: 0;
+    width: 100%;
+  }
+
+  .heroActions :global(.btn) {
+    width: 100%;
+    justify-content: center;
+    padding: 13px 20px;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+  }
+
+  .overviewSection {
+    padding-block-start: 36px;
+  }
+
+  .overviewGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .overviewBgImg {
+    object-position: 25% top;
+  }
+
+  .overviewSpacer {
+    display: none;
+  }
+
+  .mobileBgProtection {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 250, 245, 0.88) 0%,
+      rgba(255, 250, 245, 0.94) 100%
+    );
+  }
+
+  .overviewContent {
+    max-width: 100%;
+  }
+
+  .earlyContent {
+    max-width: 100%;
+  }
+
+  .signsVisualSpacer {
+    display: none;
+  }
+
+  .signsLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .ctaPanel {
+    grid-template-columns: 1fr;
+  }
+
+  .ctaVisual {
+    height: 260px;
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 768px) {
+  .overviewFeatures {
+    grid-template-columns: 1fr;
+    margin-top: 24px;
+  }
+
+  .testGrid,
+  .treatmentGrid,
+  .awarenessGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .monitoringPhoto {
+    height: clamp(220px, 52vw, 320px);
+    border-radius: 16px;
+  }
+
+  .typesGlobeImg {
+    max-width: 320px;
+  }
+
+  .journeyFlow {
+    --flow-gap: 56px;
+    grid-template-columns: 1fr;
+    gap: var(--flow-gap);
+  }
+
+  .journeyConnector {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: calc(100% + var(--flow-gap) / 2);
+    left: 50%;
+    width: 34px;
+    height: 34px;
+    border: 2px solid #fff8f3;
+    border-radius: 50%;
+    background: #c45110;
+    color: #fff;
+    box-shadow: 0 4px 10px rgb(118 64 35 / 18%);
+    transform: translate(-50%, -50%);
+  }
+
+  .journeyText {
+    max-width: 280px;
+  }
+}
+
+/* Shared Home page typography. */
+.page h1 { font-family: var(--font-heading); font-size: var(--type-hero-size); font-weight: 850; line-height: var(--type-hero-line); letter-spacing: var(--type-hero-tracking); }
+.page h2 { font-family: var(--font-heading); font-size: var(--type-section-size); font-weight: 800; line-height: var(--type-section-line); letter-spacing: var(--type-section-tracking); }
+.page h3 { font-family: var(--font-heading); font-size: var(--type-subsection-size); font-weight: 700; line-height: var(--type-subsection-line); letter-spacing: var(--type-subsection-tracking); }
+.page .eyebrow, .page .explained :global(.clin-head .kicker) { font-family: var(--font-body); font-size: var(--type-eyebrow-size); font-weight: 700; letter-spacing: var(--type-eyebrow-tracking); }
+.page .heroLead, .page .leadText, .page .explained :global(.clin-head .lead) { font-size: var(--type-lead-size); line-height: var(--type-lead-line); }
+.page :global(.btn) { font-family: var(--font-body); font-size: var(--type-button-size); font-weight: 600; line-height: 1.2; }
+@media (min-width: 1100px) { .page :global(.cta-title) { font-size: clamp(1.9rem, 2.45vw, 2.35rem); white-space: nowrap; } }
+.page .overviewContent .overviewHeading,
+.page .explained :global(.clin-head h2) { font-size: var(--type-section-size); font-weight: 800; line-height: var(--type-section-line); letter-spacing: var(--type-section-tracking); }
+
+.earlySection, .awarenessSection { --title-secondary: var(--title-secondary-on-dark); }

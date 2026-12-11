@@ -28,7 +28,7 @@ export const PhoneIcon = (p: P) => (
 export const CalendarIcon = (p: P) => (
   <svg {...base} {...p}>
     <rect x="3.5" y="5" width="17" height="15" rx="2" />
-    <path d="M3.5 10h17M8 3v4M16 3v4" />
+    <path d="M3.5 10h17M8 3v4M16 3v4m-6.5 7.5 2 2 3.5-3.5" />
   </svg>
 );
 
@@ -51,8 +51,14 @@ export const ChevronDownIcon = (p: P) => (
 );
 
 export const ArrowRightIcon = (p: P) => (
-  <svg {...base} {...p}>
-    <path d="M5 12h14M13 6l6 6-6 6" />
+  <svg {...base} strokeWidth={2.25} data-arrow-right="" {...p}>
+    <path d="M4.5 12h15m-5.5-5.5 5.5 5.5-5.5 5.5" />
+  </svg>
+);
+
+export const PlayIcon = (p: P) => (
+  <svg {...base} fill="currentColor" stroke="none" {...p}>
+    <path d="M8 5.5v13l10-6.5-10-6.5Z" />
   </svg>
 );
 
@@ -94,5 +100,13 @@ export const InfoIcon = (p: P) => (
     <circle cx="12" cy="12" r="9" />
     <path d="M12 11v5" />
     <path d="M12 7.6h.01" />
+  </svg>
+);
+
+export const GraduationCapIcon = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="m3 10 9-5 9 5-9 5-9-5Z" />
+    <path d="M6 12v4c3 2 9 2 12 0v-4" />
+    <path d="M21 10v6" />
   </svg>
 );
