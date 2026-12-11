@@ -145,10 +145,10 @@ export default function Hero({
   const SlideHeading = active === 0 ? "h1" : "h2";
   const nabhLogo = (
     <Image
-      src="/images/nabh-accreditations.png"
-      alt="NABH Accredited"
-      width={1024}
-      height={1024}
+      src="/images/nabh-entry-level-certified.png"
+      alt="NABH Entry Level Certified"
+      width={400}
+      height={242}
       sizes="(max-width: 959px) 60px, 100px"
       className="hero-nabh-logo"
     />

@@ -543,10 +543,7 @@ p {
   top: 16px;
   right: 16px;
   z-index: 3;
-  width: 116px;
-  padding: 8px;
-  border-radius: 12px;
-  background: var(--white);
+  width: 144px;
   pointer-events: none;
 }
 
@@ -563,8 +560,7 @@ p {
     display: block;
     position: static;
     flex: none;
-    width: 72px;
-    padding: 6px;
+    width: 96px;
   }
 }
 
