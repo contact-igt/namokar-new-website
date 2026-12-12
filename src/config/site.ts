@@ -6,7 +6,7 @@
  * still needed. Do not scatter phone numbers or URLs through components.
  */
 
-const LIVE_ORIGIN = "https://namokareyecare.com";
+const LIVE_ORIGIN = "https://www.namokareyecare.com/";
 
 export const SITE = {
   name: "Namokar Eye & Oculoplasty Centre",

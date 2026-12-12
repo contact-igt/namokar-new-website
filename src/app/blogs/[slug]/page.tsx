@@ -1,100 +1,78 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import CtaBand from "@/components/CtaBand";
-import PageHero from "@/components/PageHero";
-import { robotsFor } from "@/config/routes";
+import BlogArticleRenderer, { BlogServiceUnavailable } from "@/components/BlogArticleRenderer";
+import { ALLOW_INDEXING, PAGES } from "@/config/routes";
 import { LINKS, SITE } from "@/config/site";
-import { ARTICLES } from "@/content/articles";
+import { fetchBlogArticle, fetchCategoryCatalog, fetchRecentBlogs, resolveRelatedBlogs } from "@/lib/blogApi";
 import { onlineBookingAvailable } from "@/lib/booking";
+import { sanitizeBlogHtml } from "@/lib/blogHtml";
+
+// CRM article data is read at request time for slugs that were not present at build time.
+export const instant = false;
 
 type Params = Promise<{ slug: string }>;
 
-/*
- * Cache Components needs at least one static param. With no approved articles yet we return a
- * sentinel that is never linked and always resolves to the 404 page; every other unknown slug is
- * resolved at request time and also returns a true 404 status (not a soft 404).
- */
+// Cache Components requires a static seed; unknown article slugs still resolve through the public API at request time.
 export function generateStaticParams() {
-  return ARTICLES.length ? ARTICLES.map((a) => ({ slug: a.slug })) : [{ slug: "no-articles-yet" }];
+  return [{ slug: "no-articles-yet" }];
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
-  const a = ARTICLES.find((x) => x.slug === slug);
-  if (!a) return { title: `Article not found | ${SITE.name}`, robots: { index: false, follow: false } };
+  const result = await fetchBlogArticle(slug);
+  if (!result.ok) return { title: `Article unavailable | ${SITE.name}`, robots: { index: false, follow: false } };
+  const { article } = result;
+  const title = article.version.seoTitle || article.title;
+  const description = article.version.seoDescription || article.excerpt || `Health information from ${SITE.name}.`;
+  const canonical = `${LINKS.blogs}/${article.slug}`;
+  const robots = { index: ALLOW_INDEXING && PAGES.blogs.reviewed, follow: true };
+  const image = article.image ? [{ url: article.image.url, ...(article.image.width ? { width: article.image.width } : {}), ...(article.image.height ? { height: article.image.height } : {}), alt: article.image.alt || article.title }] : undefined;
   return {
-    title: `${a.title} | ${SITE.name}`,
-    description: a.excerpt,
-    alternates: { canonical: `${LINKS.blogs}/${a.slug}` },
-    robots: robotsFor("blogs"),
-    openGraph: { title: a.title, description: a.excerpt, url: `${LINKS.blogs}/${a.slug}`, type: "article" },
+    title: `${title} | ${SITE.name}`,
+    description,
+    alternates: { canonical },
+    robots,
+    openGraph: { type: "article", title, description, url: canonical, siteName: SITE.name, locale: "en_IN", ...(article.publishedAt ? { publishedTime: article.publishedAt } : {}), ...(article.updatedAt ? { modifiedTime: article.updatedAt } : {}), ...(article.author ? { authors: [article.author] } : {}), ...(image ? { images: image } : {}) },
+    twitter: { card: image ? "summary_large_image" : "summary", title, description, ...(image ? { images: [image[0].url] } : {}) },
   };
 }
 
-export default async function Page({ params }: { params: Params }) {
+function serializeJsonLd(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, "\\u003c");
+}
+
+export default async function BlogArticlePage({ params }: { params: Params }) {
   const { slug } = await params;
-  const a = ARTICLES.find((x) => x.slug === slug);
-  if (!a) notFound();
+  const result = await fetchBlogArticle(slug);
+  if (!result.ok) {
+    if (result.kind === "not_found") notFound();
+    return <main id="main"><BlogServiceUnavailable /><CtaBand id="blog-unavailable" heading="Need help with your eye care?" lead="Contact the centre to plan your visit or arrange a consultation." online={onlineBookingAvailable()} /></main>;
+  }
+  const article = result.article;
+  const [catalog, recent] = await Promise.all([fetchCategoryCatalog(), fetchRecentBlogs(article.slug, 4)]);
+  const categories = catalog.ok ? catalog.categories : [];
+  const related = catalog.ok ? resolveRelatedBlogs(article, catalog.items, 4) : [];
+  const pageUrl = `${SITE.origin}${LINKS.blogs}/${article.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.version.seoDescription || article.excerpt || undefined,
+    mainEntityOfPage: pageUrl,
+    datePublished: article.publishedAt || undefined,
+    dateModified: article.updatedAt || article.publishedAt || undefined,
+    author: article.author ? { "@type": "Person", name: article.author } : undefined,
+    publisher: { "@type": "Organization", name: SITE.name, url: SITE.origin },
+    image: article.image?.url,
+    articleBody: sanitizeBlogHtml(article.version.contentHtml).replace(/<[^>]*>/g, " ").slice(0, 5000),
+  };
   const online = onlineBookingAvailable();
-  const words = a.body.reduce(
-    (n, b) => n + (b.type === "ul" ? b.items.join(" ").split(/\s+/).length : b.text.split(/\s+/).length),
-    0,
-  );
   return (
     <main id="main">
-      <PageHero
-        crumb={a.title}
-        trail={[{ label: "Health Articles", href: LINKS.blogs }]}
-        eyebrow={a.category}
-        title={a.title}
-        lead={a.excerpt}
-      />
-      <article className="section section--tight">
-        <div className="container article">
-          <p className="article-meta">
-            {a.author}. Reviewed by {a.clinicalReviewer.name} on {a.clinicalReviewer.reviewedOn}.{" "}
-            About {Math.max(1, Math.round(words / 200))} min read.
-          </p>
-          {a.body.map((b, i) =>
-            b.type === "h2" ? (
-              <h2 key={i} className="h2 h2--sm">{b.text}</h2>
-            ) : b.type === "p" ? (
-              <p key={i}>{b.text}</p>
-            ) : (
-              <ul key={i} className="bullets">
-                {b.items.map((it) => (
-                  <li key={it}>{it}</li>
-                ))}
-              </ul>
-            ),
-          )}
-          {a.references && (
-            <>
-              <h2 className="h2 h2--sm">References</h2>
-              <ul className="bullets">
-                {a.references.map((r) => (
-                  <li key={r.url}>
-                    <a href={r.url} className="text-link" target="_blank" rel="noopener noreferrer">
-                      {r.label}<span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-          <p className="fine">
-            This article is general information, not medical advice. <Link href={LINKS.contact} className="text-link">Contact the centre</Link> to have your eyes examined.
-          </p>
-        </div>
-      </article>
-      <CtaBand
-        id="article-cta-h"
-        heading="Have a question about your eyes?"
-        lead="Contact the centre to plan your visit or arrange an eye consultation."
-        online={online}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
+      <BlogArticleRenderer article={article} recent={recent} related={related} categories={categories} />
+      <CtaBand id="article-cta-h" heading="Have a question about your eyes?" lead="Contact the centre to plan your visit or arrange an eye consultation." online={online} />
     </main>
   );
 }
-

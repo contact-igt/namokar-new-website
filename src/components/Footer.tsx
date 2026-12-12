@@ -1,14 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { contentReady, footerMore, PAGES } from "@/config/routes";
-import { ARTICLES } from "@/content/articles";
 import { REVIEWS_ALLOWED, TESTIMONIALS } from "@/content/testimonials";
 import { libraryAvailable } from "@/content/videos";
 import { LINKS, MAPS_LINK, HOURS, SERVICES, SITE, TEL_HREF } from "@/config/site";
 import { PhoneIcon, PinIcon } from "./Icons";
 
 export default function Footer() {
-  const more = footerMore({ articles: ARTICLES.length > 0, testimonials: REVIEWS_ALLOWED && TESTIMONIALS.length > 0, videos: libraryAvailable() });
+  const more = footerMore({ articles: false, testimonials: REVIEWS_ALLOWED && TESTIMONIALS.length > 0, videos: libraryAvailable() });
   const serviceGroups = [
     {
       title: "Comprehensive Eye Care",
@@ -51,6 +50,7 @@ export default function Footer() {
             {/* <li><Link href={LINKS.doctor}>Dr. Poonam Jain</Link></li> */}
             <li><Link href={LINKS.allServices}>Our Services</Link></li>
             <li><Link href={LINKS.international}>International Patients</Link></li>
+            <li><Link href={LINKS.blogs}>Health Articles</Link></li>
             <li><Link href={LINKS.contact}>Contact Us</Link></li>
             {more.map((m) => (
               <li key={m.href}><Link href={m.href}>{m.label}</Link></li>
