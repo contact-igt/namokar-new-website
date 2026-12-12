@@ -34,6 +34,7 @@ export type PageKey =
   | "videos"
   | "contact"
   | "privacy"
+  | "dataDeletion"
   | "terms";
 
 export type PageDef = { path: string; label: string; reviewed: boolean; blocker: string };
@@ -60,6 +61,7 @@ export const PAGES: Record<PageKey, PageDef> = {
   videos: { path: "/videos", label: "Eye Care Videos & Insights", reviewed: true, blocker: "Appears when at least three videos are approved and playable" },
   contact: { path: LINKS.contact, label: "Contact Us", reviewed: true, blocker: "Released on the owner's confirmation" },
   privacy: { path: LINKS.privacy, label: "Privacy Policy", reviewed: false, blocker: "Legal text not approved" },
+  dataDeletion: { path: "/data-deletion", label: "Data Deletion", reviewed: false, blocker: "Legal text not approved" },
   terms: { path: LINKS.terms, label: "Terms and Conditions", reviewed: false, blocker: "Legal text not approved" },
 };
 
@@ -85,6 +87,9 @@ export const contentReady = (key: PageKey): boolean => {
       return REVIEWS_ALLOWED && TESTIMONIALS.length > 0;
     case "blogs":
       return ARTICLES.length > 0;
+    case "privacy":
+    case "dataDeletion":
+      return true;
     case "privacy":
       return PRIVACY_URL !== null; // set only when the approved policy is published
     case "terms":

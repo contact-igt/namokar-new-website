@@ -5341,6 +5341,37 @@ a.act--primary:hover {
   max-width: 70ch;
 }
 
+/* Legal pages use document typography rather than the oversized section-heading scale. */
+.legal-copy {
+  width: min(100%, 78ch);
+  gap: 14px;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.legal-copy .h2 {
+  margin-top: 18px;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.legal-copy .h2:first-child {
+  margin-top: 0;
+}
+
+.legal-copy a {
+  color: var(--orange-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 960px) {
+  .legal-copy {
+    max-width: 78ch;
+  }
+}
+
 .article-meta {
   font-size: 1rem;
   color: var(--ink-soft);
