@@ -4,8 +4,6 @@ import Breadcrumb from "@/components/Breadcrumb";
 import HeadingText from "@/components/HeadingText";
 import { pageMeta, withBrand } from "@/lib/seo";
 import { SITE, LINKS, TEL_HREF } from "@/config/site";
-import { contentReady } from "@/config/routes";
-import { notFound } from "next/navigation";
 
 export const metadata: Metadata = pageMeta("terms", {
   title: withBrand("Terms and Conditions"),
@@ -13,7 +11,6 @@ export const metadata: Metadata = pageMeta("terms", {
 });
 
 export default function Page() {
-  if (!contentReady("terms")) notFound();
   return (
     <main id="main">
       <section className="page-hero page-hero--none"><div className="container page-hero-grid"><div className="page-hero-copy">

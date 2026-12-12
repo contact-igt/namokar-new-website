@@ -88,12 +88,11 @@ export const contentReady = (key: PageKey): boolean => {
     case "blogs":
       return ARTICLES.length > 0;
     case "privacy":
+      return PRIVACY_URL !== null; // set only when the approved policy is published
     case "dataDeletion":
       return true;
-    case "privacy":
-      return PRIVACY_URL !== null; // set only when the approved policy is published
     case "terms":
-      return PAGES.terms.reviewed;
+      return true;
     default:
       return true;
   }
