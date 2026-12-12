@@ -40,7 +40,7 @@ function Header({ article }: { article: BlogArticle }) {
 
 function ArticleBanner({ article }: { article: BlogArticle }) {
   return (
-    <section className={styles.listingHero} aria-labelledby="article-banner-title">
+    <section className={`${styles.listingHero} ${styles.articleBanner}`} aria-labelledby="article-banner-title">
       <div className="container">
         <nav className={styles.breadcrumb} aria-label="Breadcrumb">
           <Link href="/">Home</Link><span>/</span><Link href={LINKS.blogs}>Health Articles</Link><span>/</span><span>{article.title}</span>
@@ -71,23 +71,21 @@ function RecentCard({ post }: { post: BlogSummary }) {
 }
 
 function Categories({ categories, maxItems = 8, showCount = false, heading = "Categories" }: { categories: BlogCategory[]; maxItems?: number; showCount?: boolean; heading?: string }) {
-  if (!categories.length) return null;
   return (
     <section className={styles.widget} aria-label={heading}>
       <h2 className={styles.widgetTitle}>{heading}</h2>
-      <ul className={styles.categoryList}>
+      {categories.length ? <ul className={styles.categoryList}>
         {categories.slice(0, Math.min(20, Math.max(1, maxItems))).map((category) => (
           <li key={category.name}><Link href={`/blogs?category=${encodeURIComponent(category.name)}`}>{category.name}</Link>{showCount && <span>{category.count}</span>}</li>
         ))}
-      </ul>
+      </ul> : <p className={styles.widgetEmpty}>Categories are currently unavailable.</p>}
       <Link href={LINKS.blogs} className={styles.viewAll}>All articles</Link>
     </section>
   );
 }
 
 function PostWidget({ heading, posts }: { heading: string; posts: BlogSummary[] }) {
-  if (!posts.length) return null;
-  return <section className={styles.widget}><h2 className={styles.widgetTitle}>{heading}</h2><ul className={styles.postList}>{posts.map((post) => <RecentCard key={post.id} post={post} />)}</ul></section>;
+  return <section className={styles.widget}><h2 className={styles.widgetTitle}>{heading}</h2>{posts.length ? <ul className={styles.postList}>{posts.map((post) => <RecentCard key={post.id} post={post} />)}</ul> : <p className={styles.widgetEmpty}>No articles are currently available.</p>}</section>;
 }
 
 function Sidebar({ categories, recent, related }: Omit<Props, "article">) {
@@ -182,15 +180,15 @@ function renderCustom(article: BlogArticle, props: Props): ReactNode[] | null {
     }
     if (key === "blog_categories") {
       widgetPlaced.add("categories");
-      return <Categories key={text(component.id)} categories={props.categories} heading={text(settings.heading, "Categories")} maxItems={Number(settings.maxItems) || 8} showCount={Boolean(settings.showCount)} />;
+      return <Categories key={text(component.id)} categories={props.categories} heading={text(settings.heading) || "Categories"} maxItems={Number(settings.maxItems) || 8} showCount={Boolean(settings.showCount)} />;
     }
     if (key === "recent_related_blogs") {
       widgetPlaced.add("recent_related");
       const mode = text(settings.mode, "tabs");
       const limit = Math.max(1, Math.min(10, Number(settings.maxItems) || 4));
       return <div key={text(component.id)} className={styles.customWidgets}>
-        {mode !== "recent" && <PostWidget heading={text(settings.heading, "Related Posts")} posts={props.related.slice(0, limit)} />}
-        {mode !== "related" && <PostWidget heading={mode === "tabs" ? "Recent Posts" : text(settings.heading, "Recent Posts")} posts={props.recent.slice(0, limit)} />}
+        {mode !== "recent" && <PostWidget heading={text(settings.heading) || "Related Posts"} posts={props.related.slice(0, limit)} />}
+        {mode !== "related" && <PostWidget heading={mode === "tabs" ? "Recent Posts" : text(settings.heading) || "Recent Posts"} posts={props.recent.slice(0, limit)} />}
       </div>;
     }
     if (key === "share") {
@@ -223,8 +221,7 @@ function renderCustom(article: BlogArticle, props: Props): ReactNode[] | null {
   }).filter((section): section is ReactElement => section !== null);
   if (!heroPlaced) nodes.unshift(<Header key="article-header" article={article} />);
   if (!bodyPlaced) nodes.push(<SafeContent key="article-content" html={article.version.contentHtml} />);
-  const hasCategories = props.categories.length > 0;
-  if (hasCategories && !widgetPlaced.has("categories")) nodes.push(<Categories key="default-categories" categories={props.categories} />);
+  if (!widgetPlaced.has("categories")) nodes.push(<Categories key="default-categories" categories={props.categories} />);
   if (!widgetPlaced.has("recent_related")) nodes.push(<div key="default-related" className={styles.customWidgets}><PostWidget heading="Related Posts" posts={props.related} /><PostWidget heading="Recent Posts" posts={props.recent} /></div>);
   const feedback = rec(rec(doc.blocks).feedback);
   if (feedback.enabled === true && !widgetPlaced.has("feedback")) nodes.push(<BlogHelpfulFeedback key="default-helpful-feedback" slug={article.slug} prompt={text(feedback.prompt, "Was this article helpful?")} />);

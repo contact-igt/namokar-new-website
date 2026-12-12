@@ -37,6 +37,7 @@
 .categoryList li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #e7ebec; color: var(--ink); }
 .categoryList a { color: inherit; text-decoration: none; }
 .categoryList span { color: var(--ink-soft); font-size: .85rem; }
+.widgetEmpty { margin: 0; color: var(--ink-soft); font-size: .94rem; line-height: 1.55; }
 .viewAll { display: inline-flex; align-items: center; justify-content: center; margin-top: 15px; padding: 9px 18px; border-radius: 999px; background: var(--orange-dark); color: white; font-weight: 700; text-decoration: none; }
 .viewAll:hover { background: var(--orange-darker); }
 .postList { display: grid; gap: 18px; }
@@ -154,6 +155,15 @@
   overflow: hidden;
   background: #fffaf6 url("/images/Copy of DSC06780-200kb.jpg") center 46% / cover no-repeat;
 }
+.articleBanner { box-sizing: border-box; min-height: clamp(420px, 36vw, 510px); padding: 24px 0 38px; }
+.articleBanner .breadcrumb { margin-bottom: 0; }
+.articleBanner .listingHeroCopy {
+  max-width: 640px;
+  margin-top: clamp(66px, 8vw, 100px);
+  padding: 0;
+}
+.articleBanner .listingHeroCopy h1 { font-size: clamp(3.2rem, 5vw, 4.6rem); }
+.articleBanner .listingHeroLead { margin-bottom: 0; }
 .listingHero::before {
   position: absolute;
   inset: 0;
@@ -171,7 +181,7 @@
 .listingHeroAction { margin-top: 24px; }
 
 @media (max-width: 900px) {
-  .articleLayout { grid-template-columns: minmax(0, 1fr); }
+  .articleLayout, .articleLayout[data-custom-template="true"] { grid-template-columns: minmax(0, 1fr); }
   .sidebar { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sidebar > :last-child { grid-column: 1 / -1; }
   .customSection[data-layout="content_sidebar"], .customSection[data-layout="two_column"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -180,6 +190,9 @@
   .listingHero { min-height: clamp(430px, 105vw, 560px); background-position: 58% center; }
   .listingHero::before { background: linear-gradient(90deg, rgb(255 250 246 / 96%), rgb(255 250 246 / 88%)); }
   .listingHeroCopy { max-width: 390px; padding-top: 24px; }
+  .articleBanner { min-height: 430px; padding: 18px 0 30px; background-position: 58% center; }
+  .articleBanner .listingHeroCopy { max-width: 390px; margin-top: 48px; padding: 0; }
+  .articleBanner .listingHeroCopy h1 { font-size: clamp(2.6rem, 10vw, 3.4rem); }
   .detailPage { padding-top: 18px; }
   .articleHeader h1 { font-size: clamp(2rem, 9vw, 2.8rem); }
   .sidebar { grid-template-columns: minmax(0, 1fr); }
