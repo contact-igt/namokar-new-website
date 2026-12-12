@@ -99,8 +99,9 @@ export default function Footer() {
       <div className="container footer-base">
         <p>© 2026 {SITE.name}. All rights reserved.</p>
         <nav aria-label="Legal" className="footer-legal">
-          {contentReady("privacy") && <Link href={LINKS.privacy}>Privacy Policy</Link>}
-          {contentReady("terms") && <Link href={LINKS.terms}>Terms of Use</Link>}
+          <Link href={LINKS.privacy}>Privacy Policy</Link>
+          <Link href="/data-deletion">Data Deletion</Link>
+          <Link href={LINKS.terms}>Terms and Conditions</Link>
         </nav>
       </div>
     </footer>
