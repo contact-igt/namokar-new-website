@@ -133,6 +133,7 @@ export function buildNav(): NavItem[] {
       ],
     },
     { key: "international", label: "International Patients", href: PAGES.international.path },
+    { key: "blogs", label: "Blog", href: PAGES.blogs.path },
     { key: "contact", label: "Contact Us", href: PAGES.contact.path },
   ];
 }
