@@ -103,6 +103,7 @@ export default function Footer() {
           <Link href="/data-deletion">Data Deletion</Link>
           <Link href={LINKS.terms}>Terms and Conditions</Link>
         </nav>
+        <p className="footer-credit">Powered by <span>Invictus Global Tech Pvt Ltd</span></p>
       </div>
     </footer>
   );
